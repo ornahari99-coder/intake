@@ -1,0 +1,685 @@
+# <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>קליטת ציוד למחלקה | Or Nahari</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Heebo', sans-serif; background-color: #f3f4f6; }
+    canvas { touch-action: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="bg-slate-900 text-white shadow-md no-print sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-lg">📦</div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">מערכת קליטת ציוד למחלקה</h1>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <span id="cloudStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="cloudStatusText">מתחבר לענן...</span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="mainNav" class="flex items-center gap-2 bg-slate-800 p-1 rounded-xl">
+        <button id="tabClientBtn" onclick="switchView('client')" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white transition">
+          טופס מסירה ללקוח
+        </button>
+        <button id="tabAdminBtn" onclick="switchView('admin')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition">
+          לוח בקרה למנהל
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- ==================== CLIENT VIEW ==================== -->
+    <section id="clientView" class="max-w-3xl mx-auto">
+      <div id="formCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <h2 class="text-2xl font-extrabold text-slate-900">טופס מסירת ציוד למחלקה</h2>
+          <p class="text-sm text-slate-500 mt-1">מלא את פרטי המוסר ואת רשימת הפריטים הנכנסים לבדיקה / טיפול / אחסון.</p>
+        </div>
+
+        <form id="intakeForm" class="space-y-6">
+          <!-- Customer Info -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">שם הלקוח / חברה / יחידה *</label>
+              <input type="text" id="clientName" required placeholder="לדוגמה: חברת אלפא בע״מ"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">שם איש קשר מוסר *</label>
+              <input type="text" id="contactPerson" required placeholder="שם מלא של המוסר"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">טלפון ליצירת קשר *</label>
+              <input type="tel" id="clientPhone" required placeholder="050-0000000" dir="ltr"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-right focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">תאריך ושעת מסירה</label>
+              <input type="text" id="deliveryDateDisplay" readonly
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600" />
+            </div>
+          </div>
+
+          <!-- Items List -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-bold text-slate-900">פריטים שנמסרים (<span id="itemsCountBadge">1</span>)</h3>
+              <button type="button" onclick="addItemRow()"
+                class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-sm px-3.5 py-2 rounded-xl transition">
+                <span>+ הוסף פריט נוסף</span>
+              </button>
+            </div>
+
+            <div id="itemsContainer" class="space-y-4"></div>
+          </div>
+
+          <!-- Digital Signature -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-sm font-semibold text-slate-700">חתימת המוסר *</label>
+              <button type="button" onclick="clearSignature()" class="text-xs text-rose-600 hover:underline font-medium">
+                נקה חתימה
+              </button>
+            </div>
+            <div class="border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden">
+              <canvas id="signaturePad" class="w-full h-36 block cursor-crosshair"></canvas>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">חתום באמצעות האצבע (בנייד) או העכבר בתוך המסגרת.</p>
+          </div>
+
+          <!-- Submit -->
+          <div class="pt-2">
+            <button type="submit" id="submitBtn"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base flex items-center justify-center gap-2">
+              <span>אשר ושלח תעודת מסירה</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Receipt Confirmation Screen -->
+      <div id="receiptCard" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 p-6 md:p-8">
+        <div class="text-center border-b border-slate-100 pb-6">
+          <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">✓</div>
+          <h2 class="text-2xl font-extrabold text-slate-900">הציוד נקלט במערכת בהצלחה!</h2>
+          <p class="text-sm text-slate-500 mt-1">מספר אסמכתא: <span id="receiptRef" class="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded"></span></p>
+        </div>
+
+        <div id="receiptSummary" class="py-5 space-y-3 text-sm"></div>
+
+        <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100 no-print">
+          <button onclick="copyWhatsAppReceipt()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+            העתק אישור לשליחה ב-WhatsApp
+          </button>
+          <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+            הדפס / שמור PDF
+          </button>
+          <button onclick="resetForNewSubmission()" class="w-full sm:w-auto bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+            מסירה חדשה
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="adminView" class="hidden space-y-6">
+      <!-- Top Action Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">לוח בקרה — ציוד נכנס למחלקה</h2>
+          <p class="text-xs text-slate-500">כל מסירה שלקוח שולח מתעדכנת כאן אוטומטית בזמן אמת.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="copyClientDirectLink()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+            🔗 העתק קישור טופס ללקוח
+          </button>
+          <button onclick="exportCSV()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+            📥 ייצוא לאקסל (CSV)
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">סה״כ פריטים רשומים</div>
+          <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-blue-200 shadow-sm">
+          <div class="text-xs text-blue-600 font-semibold">התקבל (ממתין לטיפול)</div>
+          <div id="statReceived" class="text-2xl font-extrabold text-blue-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
+          <div class="text-xs text-amber-600 font-semibold">בבדיקה / תיקון</div>
+          <div id="statInProgress" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
+          <div class="text-xs text-emerald-600 font-semibold">מוכן לאיסוף / הוחזר</div>
+          <div id="statReady" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+        <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="חיפוש לפי שם לקוח, איש קשר, דגם/פריט, מספר סידורי או אסמכתא..."
+          class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-600" />
+        <select id="statusFilter" onchange="renderDashboard()"
+          class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none focus:border-blue-600">
+          <option value="ALL">כל הסטטוסים</option>
+          <option value="התקבל">התקבל</option>
+          <option value="בבדיקה / תיקון">בבדיקה / תיקון</option>
+          <option value="מוכן לאיסוף">מוכן לאיסוף</option>
+          <option value="נמסר חזרה ללקוח">נמסר חזרה ללקוח</option>
+        </select>
+      </div>
+
+      <!-- Records Table / Cards -->
+      <div id="recordsList" class="space-y-4">
+        <div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">
+          טוען נתונים מהענן...
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Signature Preview Modal -->
+  <div id="sigModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="closeSigModal()">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900">חתימת הלקוח במעמד המסירה</h3>
+        <button onclick="closeSigModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div class="bg-slate-50 border rounded-xl p-2 flex justify-center">
+        <img id="sigModalImg" src="" alt="חתימה" class="max-h-48 object-contain" />
+      </div>
+      <div id="sigModalMeta" class="text-xs text-slate-500 text-center"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <!-- Firebase SDK + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot,
+      doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyADVP4T2HJTMasBYWJXSRowlSUCDvpI19Q",
+      authDomain: "or-nahari-68b07.firebaseapp.com",
+      projectId: "or-nahari-68b07",
+      storageBucket: "or-nahari-68b07.firebasestorage.app",
+      messagingSenderId: "162346374854",
+      appId: "1:162346374854:web:37cc02dea51b79f14be9c7",
+      measurementId: "G-DR5QF5RHS1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const COLLECTION_NAME = "intake_records";
+
+    let allRecords = [];
+    let lastReceiptData = null;
+
+    // UI Helpers
+    window.showToast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      setTimeout(() => el.classList.add('opacity-0'), 3000);
+    };
+
+    function setCloudStatus(connected, text) {
+      const dot = document.getElementById('cloudStatusDot');
+      const label = document.getElementById('cloudStatusText');
+      dot.className = `inline-block w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-rose-500'}`;
+      label.textContent = text;
+    }
+
+    // URL Mode detection (?mode=client hides admin tab for customers)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode') === 'client') {
+      document.getElementById('mainNav').classList.add('hidden');
+    }
+
+    window.switchView = (view) => {
+      const clientView = document.getElementById('clientView');
+      const adminView = document.getElementById('adminView');
+      const tabClient = document.getElementById('tabClientBtn');
+      const tabAdmin = document.getElementById('tabAdminBtn');
+
+      if (view === 'client') {
+        clientView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        tabClient.className = "px-4 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white transition";
+        tabAdmin.className = "px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition";
+      } else {
+        clientView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        tabAdmin.className = "px-4 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white transition";
+        tabClient.className = "px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition";
+        renderDashboard();
+      }
+    };
+
+    // Date Display
+    function updateDateDisplay() {
+      const now = new Date();
+      document.getElementById('deliveryDateDisplay').value = now.toLocaleString('he-IL', {
+        dateStyle: 'short', timeStyle: 'short'
+      });
+    }
+    updateDateDisplay();
+
+    // Dynamic Items Rows
+    window.addItemRow = () => {
+      const container = document.getElementById('itemsContainer');
+      const index = container.children.length + 1;
+      const div = document.createElement('div');
+      div.className = "item-row bg-slate-50 border border-slate-200 rounded-xl p-4 relative space-y-3";
+      div.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md item-number">פריט #${index}</span>
+          ${index > 1 ? `<button type="button" onclick="removeItemRow(this)" class="text-xs text-rose-600 hover:underline font-semibold">הסר פריט</button>` : ''}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">שם הפריט / דגם / תיאור *</label>
+            <input type="text" name="itemName" required placeholder="לדוגמה: מחשב נייד Dell Latitude / מנוע / כרטיס בקרה"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">מספר סידורי / מק״ט</label>
+            <input type="text" name="serialNumber" placeholder="S/N (אופציונלי)"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">כמות</label>
+            <input type="number" name="quantity" min="1" value="1" required
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">מצב חיצוני בקליטה</label>
+            <select name="condition" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600">
+              <option value="תקין חיצונית">תקין חיצונית</option>
+              <option value="סימני שימוש / שריטות">סימני שימוש / שריטות</option>
+              <option value="פגום / שבור">פגום / שבור</option>
+              <option value="ארוז / סגור">ארוז / סגור</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">פירוט תקלה / מהות טיפול *</label>
+            <input type="text" name="issue" required placeholder="מה נדרש לבצע?"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+      refreshItemNumbers();
+    };
+
+    window.removeItemRow = (btn) => {
+      btn.closest('.item-row').remove();
+      refreshItemNumbers();
+    };
+
+    function refreshItemNumbers() {
+      const rows = document.querySelectorAll('.item-row');
+      document.getElementById('itemsCountBadge').textContent = rows.length;
+      rows.forEach((row, idx) => {
+        row.querySelector('.item-number').textContent = `פריט #${idx + 1}`;
+      });
+    }
+
+    // Initialize first item row
+    addItemRow();
+
+    // Signature Canvas Setup
+    const canvas = document.getElementById('signaturePad');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let hasSigned = false;
+
+    function resizeCanvas() {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      ctx.scale(ratio, ratio);
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a';
+    }
+    window.addEventListener('resize', resizeCanvas);
+    setTimeout(resizeCanvas, 100);
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      isDrawing = true;
+      hasSigned = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      isDrawing = false;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', endDraw);
+
+    window.clearSignature = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+    };
+
+    // Submit Intake Form to Firestore
+    document.getElementById('intakeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!hasSigned) {
+        showToast('נא לחתום בתוך מסגרת החתימה לפני השליחה');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>שומר נתונים בענן...</span>';
+
+      try {
+        const items = Array.from(document.querySelectorAll('.item-row')).map(row => ({
+          itemName: row.querySelector('[name="itemName"]').value.trim(),
+          serialNumber: row.querySelector('[name="serialNumber"]').value.trim() || '-',
+          quantity: Number(row.querySelector('[name="quantity"]').value) || 1,
+          condition: row.querySelector('[name="condition"]').value,
+          issue: row.querySelector('[name="issue"]').value.trim(),
+          status: 'התקבל',
+          techNote: ''
+        }));
+
+        const refCode = 'INT-' + Math.floor(100000 + Math.random() * 900000);
+        const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+        const signatureDataUrl = canvas.toDataURL('image/png');
+
+        const record = {
+          refCode,
+          clientName: document.getElementById('clientName').value.trim(),
+          contactPerson: document.getElementById('contactPerson').value.trim(),
+          clientPhone: document.getElementById('clientPhone').value.trim(),
+          submittedAtText: nowStr,
+          createdAt: serverTimestamp(),
+          signature: signatureDataUrl,
+          items
+        };
+
+        await addDoc(collection(db, COLLECTION_NAME), record);
+
+        lastReceiptData = record;
+        showReceipt(record);
+        showToast('תעודת המסירה נשמרה בהצלחה!');
+      } catch (err) {
+        console.error(err);
+        alert('שגיאה בשמירה לענן: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>אשר ושלח תעודת מסירה</span>';
+      }
+    });
+
+    function showReceipt(record) {
+      document.getElementById('formCard').classList.add('hidden');
+      document.getElementById('receiptCard').classList.remove('hidden');
+      document.getElementById('receiptRef').textContent = record.refCode;
+
+      const itemsHtml = record.items.map((it, i) => `
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-start">
+          <div>
+            <div class="font-bold text-slate-800">${i + 1}. ${it.itemName} (כמות: ${it.quantity})</div>
+            <div class="text-xs text-slate-500">סידורי: ${it.serialNumber} | מצב: ${it.condition}</div>
+            <div class="text-xs text-slate-700 mt-1">טיפול נדרש: ${it.issue}</div>
+          </div>
+          <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-md">${it.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('receiptSummary').innerHTML = `
+        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3.5 rounded-xl">
+          <div><span class="text-slate-500">לקוח:</span> <strong>${record.clientName}</strong></div>
+          <div><span class="text-slate-500">מוסר:</span> <strong>${record.contactPerson}</strong></div>
+          <div><span class="text-slate-500">טלפון:</span> <strong>${record.clientPhone}</strong></div>
+          <div><span class="text-slate-500">תאריך:</span> <strong>${record.submittedAtText}</strong></div>
+        </div>
+        <div class="space-y-2 pt-2">${itemsHtml}</div>
+      `;
+    }
+
+    window.resetForNewSubmission = () => {
+      document.getElementById('intakeForm').reset();
+      document.getElementById('itemsContainer').innerHTML = '';
+      addItemRow();
+      clearSignature();
+      updateDateDisplay();
+      document.getElementById('receiptCard').classList.add('hidden');
+      document.getElementById('formCard').classList.remove('hidden');
+      setTimeout(resizeCanvas, 50);
+    };
+
+    window.copyWhatsAppReceipt = () => {
+      if (!lastReceiptData) return;
+      const r = lastReceiptData;
+      const itemsLines = r.items.map((it, i) => `${i + 1}. ${it.itemName} (כמות: ${it.quantity}, סידורי: ${it.serialNumber}) - ${it.issue}`).join('\n');
+      const text = `✅ *אישור מסירת ציוד למחלקה*\nאסמכתא: *${r.refCode}*\nתאריך: ${r.submittedAtText}\nלקוח: ${r.clientName} (${r.contactPerson})\n\n*פריטים שנמסרו:*\n${itemsLines}`;
+      navigator.clipboard.writeText(text);
+      showToast('נוסח האישור הועתק! אפשר להדביק ב-WhatsApp');
+    };
+
+    window.copyClientDirectLink = () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('mode', 'client');
+      navigator.clipboard.writeText(url.toString());
+      showToast('קישור ישיר לטופס הלקוח הועתק ללוח!');
+    };
+
+    // Real-time Listener from Firestore
+    const q = query(collection(db, COLLECTION_NAME), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      setCloudStatus(true, "מחובר לענן בזמן אמת");
+      allRecords = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderDashboard();
+    }, (error) => {
+      console.error("Firestore error:", error);
+      setCloudStatus(false, "שגיאת חיבור לענן");
+    });
+
+    // Dashboard Rendering
+    window.renderDashboard = () => {
+      const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('statusFilter')?.value || 'ALL';
+
+      let total = 0, received = 0, inProgress = 0, ready = 0;
+      allRecords.forEach(rec => {
+        (rec.items || []).forEach(it => {
+          total += (Number(it.quantity) || 1);
+          if (it.status === 'התקבל') received++;
+          else if (it.status === 'בבדיקה / תיקון') inProgress++;
+          else if (it.status === 'מוכן לאיסוף' || it.status === 'נמסר חזרה ללקוח') ready++;
+        });
+      });
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statReceived').textContent = received;
+      document.getElementById('statInProgress').textContent = inProgress;
+      document.getElementById('statReady').textContent = ready;
+
+      const listEl = document.getElementById('recordsList');
+      const filtered = allRecords.filter(rec => {
+        const matchesStatus = statusFilter === 'ALL' || (rec.items || []).some(it => it.status === statusFilter);
+        if (!matchesStatus) return false;
+        if (!search) return true;
+        const haystack = [
+          rec.refCode, rec.clientName, rec.contactPerson, rec.clientPhone,
+          ...(rec.items || []).map(i => `${i.itemName} ${i.serialNumber} ${i.issue}`)
+        ].join(' ').toLowerCase();
+        return haystack.includes(search);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">אין רשומות להצגה כרגע.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(rec => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold bg-slate-800 text-white px-2.5 py-1 rounded-lg">${rec.refCode}</span>
+              <span class="font-bold text-slate-900 text-base">${rec.clientName}</span>
+              <span class="text-xs text-slate-500">מוסר: ${rec.contactPerson} | 📞 <a href="tel:${rec.clientPhone}" class="text-blue-600 underline">${rec.clientPhone}</a></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-slate-400">${rec.submittedAtText || ''}</span>
+              ${rec.signature ? `<button onclick="openSigModal('${rec.id}')" class="text-xs bg-white border border-slate-300 hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✍️ צפה בחתימה</button>` : ''}
+              <button onclick="deleteRecord('${rec.id}')" class="text-xs text-rose-600 hover:underline">מחק</button>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            ${(rec.items || []).map((item, idx) => `
+              <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-slate-800">${item.itemName}</span>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">כמות: ${item.quantity}</span>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">S/N: ${item.serialNumber}</span>
+                  </div>
+                  <div class="text-xs text-slate-600">מצב בקליטה: <strong>${item.condition}</strong> | תקלה/טיפול: <strong>${item.issue}</strong></div>
+                  <div class="pt-1">
+                    <input type="text" value="${(item.techNote || '').replace(/"/g, '&quot;')}"
+                      onchange="updateItemField('${rec.id}', ${idx}, 'techNote', this.value)"
+                      placeholder="הוסף הערת טכנאי פנימית..."
+                      class="w-full max-w-md text-xs bg-amber-50/60 border border-amber-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-500" />
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <label class="text-xs text-slate-500">סטטוס:</label>
+                  <select onchange="updateItemField('${rec.id}', ${idx}, 'status', this.value)"
+                    class="text-xs font-bold rounded-xl px-3 py-2 border outline-none cursor-pointer ${getStatusBadgeClass(item.status)}">
+                    <option value="התקבל" ${item.status === 'התקבל' ? 'selected' : ''}>התקבל</option>
+                    <option value="בבדיקה / תיקון" ${item.status === 'בבדיקה / תיקון' ? 'selected' : ''}>בבדיקה / תיקון</option>
+                    <option value="מוכן לאיסוף" ${item.status === 'מוכן לאיסוף' ? 'selected' : ''}>מוכן לאיסוף</option>
+                    <option value="נמסר חזרה ללקוח" ${item.status === 'נמסר חזרה ללקוח' ? 'selected' : ''}>נמסר חזרה ללקוח</option>
+                  </select>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    };
+
+    function getStatusBadgeClass(status) {
+      if (status === 'התקבל') return 'bg-blue-50 text-blue-700 border-blue-200';
+      if (status === 'בבדיקה / תיקון') return 'bg-amber-50 text-amber-700 border-amber-200';
+      if (status === 'מוכן לאיסוף') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return 'bg-slate-100 text-slate-700 border-slate-300';
+    }
+
+    window.updateItemField = async (docId, itemIndex, field, value) => {
+      const rec = allRecords.find(r => r.id === docId);
+      if (!rec) return;
+      const updatedItems = [...rec.items];
+      updatedItems[itemIndex] = { ...updatedItems[itemIndex], [field]: value };
+      try {
+        await updateDoc(doc(db, COLLECTION_NAME, docId), { items: updatedItems });
+        showToast('העדכון נשמר בענן');
+      } catch (err) {
+        alert('שגיאה בעדכון: ' + err.message);
+      }
+    };
+
+    window.deleteRecord = async (docId) => {
+      if (!confirm('למחוק לצמיתות תעודת מסירה זו?')) return;
+      try {
+        await deleteDoc(doc(db, COLLECTION_NAME, docId));
+        showToast('הרשומה נמחקה');
+      } catch (err) {
+        alert('שגיאה במחיקה: ' + err.message);
+      }
+    };
+
+    window.openSigModal = (docId) => {
+      const rec = allRecords.find(r => r.id === docId);
+      if (!rec || !rec.signature) return;
+      document.getElementById('sigModalImg').src = rec.signature;
+      document.getElementById('sigModalMeta').textContent = `${rec.clientName} — נחתם ע״י ${rec.contactPerson} (${rec.submittedAtText})`;
+      document.getElementById('sigModal').classList.remove('hidden');
+    };
+
+    window.closeSigModal = () => {
+      document.getElementById('sigModal').classList.add('hidden');
+    };
+
+    window.exportCSV = () => {
+      const headers = ['אסמכתא', 'תאריך', 'לקוח', 'מוסר', 'טלפון', 'פריט', 'מספר סידורי', 'כמות', 'מצב בקליטה', 'מהות טיפול', 'סטטוס', 'הערת טכנאי'];
+      const rows = [headers];
+      allRecords.forEach(rec => {
+        (rec.items || []).forEach(it => {
+          rows.push([
+            rec.refCode, rec.submittedAtText, rec.clientName, rec.contactPerson, rec.clientPhone,
+            it.itemName, it.serialNumber, it.quantity, it.condition, it.issue, it.status, it.techNote || ''
+          ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`));
+        });
+      });
+      const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `department_intake_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+    };
+  </script>
+</body>
+</html>
