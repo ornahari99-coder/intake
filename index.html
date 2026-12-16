@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>קליטת ציוד ומעקב שמישות | פיקוד חימוש</title>
+  <title>קליטת ציוד ומעקב שמישות | ניהול מחלקה</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -24,24 +24,34 @@
         <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-lg">🛠️</div>
         <div>
           <h1 class="font-bold text-lg leading-tight">מערכת קליטת ציוד ומעקב שמישות</h1>
-          <div class="flex items-center gap-2 text-xs text-slate-300">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
             <span id="cloudStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="cloudStatusText">מתחבר לענן...</span>
+            <span id="roleBadge" class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full font-semibold">רמה 1: טייסת / צפייה</span>
           </div>
         </div>
       </div>
 
-      <nav id="mainNav" class="flex flex-wrap items-center gap-1.5 bg-slate-800 p-1 rounded-xl">
-        <button id="tabClientBtn" onclick="switchView('client')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition">
-          טופס מסירה לטייסת
+      <div class="flex flex-wrap items-center gap-2">
+        <nav id="mainNav" class="flex flex-wrap items-center gap-1.5 bg-slate-800 p-1 rounded-xl">
+          <button id="tabClientBtn" onclick="switchView('client')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition">
+            טופס מסירה
+          </button>
+          <button id="tabTrackingBtn" onclick="switchView('tracking')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            מעקב ציוד
+          </button>
+          <button id="tabAdminBtn" onclick="switchView('admin')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            לוח בקרה
+          </button>
+        </nav>
+
+        <button id="openAuthBtn" onclick="openAuthModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-3 py-2 rounded-xl transition">
+          התחברות צוות / מנהל
         </button>
-        <button id="tabTrackingBtn" onclick="switchView('tracking')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          מעקב ציוד לטייסת
+        <button id="logoutBtn" onclick="logoutUser()" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-2 rounded-xl transition">
+          התנתק
         </button>
-        <button id="tabAdminBtn" onclick="switchView('admin')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          לוח בקרה (צוות )
-        </button>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -56,7 +66,6 @@
         </div>
 
         <form id="intakeForm" class="space-y-6">
-          <!-- Squadron / Submitter Info -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">טייסת מוסרת: *</label>
@@ -69,7 +78,7 @@
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">טלפון ליצירת קשר *</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">טלפון ליצירת קשר (למעקב והתראות WhatsApp) *</label>
               <input type="tel" id="clientPhone" required placeholder="050-0000000" dir="ltr"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-right focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
             </div>
@@ -80,7 +89,6 @@
             </div>
           </div>
 
-          <!-- Items List -->
           <div class="pt-2">
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-lg font-bold text-slate-900">פריטים שנמסרים (<span id="itemsCountBadge">1</span>)</h3>
@@ -89,11 +97,9 @@
                 <span>+ הוסף פריט נוסף</span>
               </button>
             </div>
-
             <div id="itemsContainer" class="space-y-4"></div>
           </div>
 
-          <!-- Digital Signature -->
           <div class="pt-2">
             <div class="flex items-center justify-between mb-1.5">
               <label class="block text-sm font-semibold text-slate-700">חתימת המוסר *</label>
@@ -107,7 +113,6 @@
             <p class="text-xs text-slate-400 mt-1">חתום באמצעות האצבע (בנייד) או העכבר בתוך המסגרת.</p>
           </div>
 
-          <!-- Submit -->
           <div class="pt-2">
             <button type="submit" id="submitBtn"
               class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base flex items-center justify-center gap-2">
@@ -141,7 +146,7 @@
       </div>
     </section>
 
-    <!-- ==================== SQUADRON / CLIENT TRACKING VIEW ==================== -->
+    <!-- ==================== SQUADRON / CLIENT TRACKING VIEW (ROLE 1) ==================== -->
     <section id="trackingView" class="hidden max-w-4xl mx-auto space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
         <h2 class="text-xl font-extrabold text-slate-900">מעקב שמישות וסטטוס ציוד לטייסת</h2>
@@ -164,81 +169,118 @@
       </div>
     </section>
 
-    <!-- ==================== ADMIN / SOLDIERS DASHBOARD VIEW ==================== -->
+    <!-- ==================== ADMIN / SOLDIERS DASHBOARD VIEW (ROLE 2 & ROLE 3) ==================== -->
     <section id="adminView" class="hidden space-y-6">
-      <!-- Top Action Bar -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <h2 class="text-xl font-extrabold text-slate-900">לוח בקרה — ניהול שמישות וציוד נכנס</h2>
-            <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">עדכון סטטוס פעיל לחיילים</span>
+      <div id="lockedDashboardNotice" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-3">
+        <h2 class="text-xl font-extrabold text-slate-900">לוח הבקרה מוגן לפי הרשאות</h2>
+        <p class="text-sm text-slate-600 max-w-lg mx-auto">
+          הרשאה 1 (טייסת) מאפשרת מילוי טופס ומעקב ציוד בלבד. לעריכת סטטוסים (הרשאה 2 - חייל) או ניהול ומחיקה מלאה (הרשאה 3 - סופר יוזר), התחבר לחשבונך.
+        </p>
+        <button onclick="openAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+          התחבר למערכת
+        </button>
+      </div>
+
+      <div id="activeDashboardContent" class="hidden space-y-6">
+        <!-- Top Action Bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-extrabold text-slate-900">לוח בקרה — ניהול שמישות וציוד נכנס</h2>
+              <span id="dashboardRoleTag" class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">הרשאה 2: חייל</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">עדכון סטטוס שמישות שומר בענן ומאפשר שליחת עדכון WhatsApp למוסר.</p>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">כל עדכון סטטוס נשמר מיד בענן ומשתקף ללקוחות/טייסות במעקב הציוד.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyClientDirectLink()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+              🔗 העתק קישור טופס מסירה
+            </button>
+            <button onclick="copyTrackingDirectLink()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+              🔍 העתק קישור מעקב לטייסת
+            </button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="copyClientDirectLink()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-            🔗 העתק קישור טופס מסירה
-          </button>
-          <button onclick="copyTrackingDirectLink()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-            🔍 העתק קישור מעקב לטייסת
-          </button>
-        </div>
-      </div>
 
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <div class="text-xs text-slate-500 font-medium">סה״כ פריטים רשומים</div>
-          <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">סה״כ פריטים רשומים</div>
+            <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
+            <div class="text-xs text-amber-700 font-semibold">תקול בעבודה בדרג ב</div>
+            <div id="statLevelB" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
+            <div class="text-xs text-rose-700 font-semibold">תקול מפונה לדרג ד (חוב)</div>
+            <div id="statLevelD" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
+            <div class="text-xs text-emerald-700 font-semibold">שמיש חזר לטייסת</div>
+            <div id="statServiceable" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+          </div>
         </div>
-        <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
-          <div class="text-xs text-amber-700 font-semibold">תקול בעבודה בדרג ב</div>
-          <div id="statLevelB" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
-          <div class="text-xs text-rose-700 font-semibold">תקול מפונה לדרג ד (חוב)</div>
-          <div id="statLevelD" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
-          <div class="text-xs text-emerald-700 font-semibold">שמיש חזר לטייסת</div>
-          <div id="statServiceable" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
-        </div>
-      </div>
 
-      <!-- Debts Summary Card for Level D Evacuations -->
-      <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים לדרג ד׳ לפי טייסת מוסרת</h3>
-          <span class="text-xs text-rose-700">נפתח אוטומטית עבור פריטים בסטטוס "תקול מפונה לדרג ד"</span>
+        <!-- Debts Summary Card for Level D Evacuations -->
+        <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים לדרג ד׳ לפי טייסת מוסרת</h3>
+            <span class="text-xs text-rose-700">נפתח אוטומטית עבור פריטים בסטטוס "תקול מפונה לדרג ד"</span>
+          </div>
+          <div id="debtsSummaryList" class="flex flex-wrap gap-2 text-xs">
+            <span class="text-rose-800/70">אין חובות פתוחים לדרג ד׳ כרגע.</span>
+          </div>
         </div>
-        <div id="debtsSummaryList" class="flex flex-wrap gap-2 text-xs">
-          <span class="text-rose-800/70">אין חובות פתוחים לדרג ד׳ כרגע.</span>
+
+        <!-- Filters -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+          <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="חיפוש לפי טייסת מוסרת, איש קשר, דגם/פריט, מספר סידורי או אסמכתא..."
+            class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-600" />
+          <select id="statusFilter" onchange="renderDashboard()"
+            class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none focus:border-blue-600">
+            <option value="ALL">כל הסטטוסים</option>
+            <option value="התקבל">התקבל</option>
+            <option value="תקול בעבודה בדרג ב">תקול בעבודה בדרג ב</option>
+            <option value="תקול מפונה לדרג ד">תקול מפונה לדרג ד</option>
+            <option value="שמיש חזר לטייסת">שמיש חזר לטייסת</option>
+          </select>
         </div>
-      </div>
 
-      <!-- Filters -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
-        <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="חיפוש לפי טייסת מוסרת, איש קשר, דגם/פריט, מספר סידורי או אסמכתא..."
-          class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-600" />
-        <select id="statusFilter" onchange="renderDashboard()"
-          class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none focus:border-blue-600">
-          <option value="ALL">כל הסטטוסים</option>
-          <option value="התקבל">התקבל</option>
-          <option value="תקול בעבודה בדרג ב">תקול בעבודה בדרג ב</option>
-          <option value="תקול מפונה לדרג ד">תקול מפונה לדרג ד</option>
-          <option value="שמיש חזר לטייסת">שמיש חזר לטייסת</option>
-        </select>
-      </div>
-
-      <!-- Records List -->
-      <div id="recordsList" class="space-y-4">
-        <div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">
-          טוען נתונים מהענן...
+        <!-- Records List -->
+        <div id="recordsList" class="space-y-4">
+          <div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">
+            טוען נתונים מהענן...
+          </div>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- Auth Login Modal -->
+  <div id="authModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="closeAuthModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-900">התחברות חייל / סופר יוזר</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">אימייל</label>
+          <input type="email" id="loginEmail" required placeholder="soldier@unit.local" dir="ltr"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left outline-none focus:border-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">סיסמה</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" dir="ltr"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left outline-none focus:border-blue-600" />
+        </div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-sm transition">
+          התחבר
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Signature Preview Modal -->
   <div id="sigModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="closeSigModal()">
@@ -262,8 +304,11 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore, collection, addDoc, onSnapshot,
-      doc, updateDoc, query, orderBy, serverTimestamp
+      doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyADVP4T2HJTMasBYWJXSRowlSUCDvpI19Q",
@@ -275,8 +320,18 @@
       measurementId: "G-DR5QF5RHS1"
     };
 
+    // Role mapping by authenticated email:
+    // "superuser" = Role 3 (Full control + delete records)
+    // "soldier"   = Role 2 (Edit item status & tech notes + send WhatsApp update)
+    // Unauthenticated / default = Role 1 (Intake form + tracking view only)
+    const ROLE_BY_EMAIL = {
+      "or.nahari.super@example.com": "superuser",
+      "soldier1@example.com": "soldier"
+    };
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const auth = getAuth(app);
     const COLLECTION_NAME = "intake_records";
 
     const STATUS_OPTIONS = [
@@ -288,6 +343,8 @@
 
     let allRecords = [];
     let lastReceiptData = null;
+    let currentUserRole = "viewer"; // "viewer" (Role 1) | "soldier" (Role 2) | "superuser" (Role 3)
+    let currentUserEmail = "";
 
     window.showToast = (msg) => {
       const el = document.getElementById('toast');
@@ -302,6 +359,78 @@
       dot.className = `inline-block w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-rose-500'}`;
       label.textContent = text;
     }
+
+    function applyRoleUI() {
+      const badge = document.getElementById('roleBadge');
+      const openAuthBtn = document.getElementById('openAuthBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const lockedNotice = document.getElementById('lockedDashboardNotice');
+      const activeContent = document.getElementById('activeDashboardContent');
+      const roleTag = document.getElementById('dashboardRoleTag');
+
+      if (currentUserRole === "superuser") {
+        badge.textContent = `רמה 3: סופר יוזר (${currentUserEmail})`;
+        badge.className = "bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-bold";
+        roleTag.textContent = "הרשאה 3: סופר יוזר (עריכה + מחיקה)";
+        roleTag.className = "text-xs font-bold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full";
+        openAuthBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        lockedNotice.classList.add('hidden');
+        activeContent.classList.remove('hidden');
+      } else if (currentUserRole === "soldier") {
+        badge.textContent = `רמה 2: חייל (${currentUserEmail})`;
+        badge.className = "bg-blue-600 text-white px-2.5 py-0.5 rounded-full font-bold";
+        roleTag.textContent = "הרשאה 2: חייל (עדכון סטטוס והערות)";
+        roleTag.className = "text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full";
+        openAuthBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        lockedNotice.classList.add('hidden');
+        activeContent.classList.remove('hidden');
+      } else {
+        badge.textContent = "רמה 1: טייסת / מעקב";
+        badge.className = "bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full font-semibold";
+        openAuthBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        lockedNotice.classList.remove('hidden');
+        activeContent.classList.add('hidden');
+      }
+
+      renderDashboard();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email) {
+        currentUserEmail = user.email.toLowerCase();
+        currentUserRole = ROLE_BY_EMAIL[currentUserEmail] || "soldier";
+      } else {
+        currentUserEmail = "";
+        currentUserRole = "viewer";
+      }
+      applyRoleUI();
+    });
+
+    window.openAuthModal = () => document.getElementById('authModal').classList.remove('hidden');
+    window.closeAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        closeAuthModal();
+        switchView('admin');
+        showToast('התחברת בהצלחה');
+      } catch (err) {
+        alert('שגיאת התחברות: ' + err.message);
+      }
+    });
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      switchView('tracking');
+      showToast('התנתקת מהמערכת');
+    };
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialMode = urlParams.get('mode');
@@ -319,21 +448,21 @@
       trackingView.classList.add('hidden');
       adminView.classList.add('hidden');
 
-      tabClient.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
-      tabTracking.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
-      tabAdmin.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
+      tabClient.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
+      tabTracking.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
+      tabAdmin.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
 
       if (view === 'tracking') {
         trackingView.classList.remove('hidden');
-        tabTracking.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition";
+        tabTracking.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition";
         renderTracking();
       } else if (view === 'admin') {
         adminView.classList.remove('hidden');
-        tabAdmin.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition";
-        renderDashboard();
+        tabAdmin.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition";
+        applyRoleUI();
       } else {
         clientView.classList.remove('hidden');
-        tabClient.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition";
+        tabClient.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition";
         setTimeout(resizeCanvas, 50);
       }
     };
@@ -352,7 +481,6 @@
     }
     updateDateDisplay();
 
-    // Dynamic Items Rows (Serial required, External Condition removed, Issue required)
     window.addItemRow = () => {
       const container = document.getElementById('itemsContainer');
       const index = container.children.length + 1;
@@ -407,7 +535,6 @@
 
     addItemRow();
 
-    // Signature Canvas Setup
     const canvas = document.getElementById('signaturePad');
     const ctx = canvas.getContext('2d');
     let isDrawing = false;
@@ -466,7 +593,6 @@
       hasSigned = false;
     };
 
-    // Submit Intake Form to Firestore
     document.getElementById('intakeForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!hasSigned) {
@@ -565,6 +691,37 @@
       showToast('נוסח האישור הועתק! אפשר להדביק ב-WhatsApp');
     };
 
+    function formatWhatsAppPhone(rawPhone) {
+      const digits = (rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('972')) return digits;
+      if (digits.startsWith('0')) return '972' + digits.slice(1);
+      return digits;
+    }
+
+    window.sendItemWhatsAppNotification = (docId, itemIndex) => {
+      const rec = allRecords.find(r => r.id === docId);
+      if (!rec) return;
+      const item = (rec.items || [])[itemIndex];
+      if (!item) return;
+
+      const phone = formatWhatsAppPhone(rec.clientPhone);
+      const msg = [
+        `🔔 *עדכון סטטוס פריט — מערכת מעקב שמישות*`,
+        `אסמכתא: *${rec.refCode}*`,
+        `טייסת מוסרת: *${rec.clientName}*`,
+        `פריט: *${item.itemName}* (סידורי: *${item.serialNumber}*, כמות: ${item.quantity})`,
+        `סטטוס עדכני: *${item.status}*`,
+        item.techNote ? `הערת מחלקה: ${item.techNote}` : ''
+      ].filter(Boolean).join('\n');
+
+      const waUrl = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    };
+
     window.copyClientDirectLink = () => {
       const url = new URL(window.location.href);
       url.searchParams.set('mode', 'client');
@@ -579,7 +736,6 @@
       showToast('קישור מעקב ציוד לטייסת הועתק ללוח!');
     };
 
-    // Real-time Listener from Firestore
     const q = query(collection(db, COLLECTION_NAME), orderBy("createdAt", "desc"));
     onSnapshot(q, (snapshot) => {
       setCloudStatus(true, "מחובר לענן בזמן אמת");
@@ -598,7 +754,6 @@
       return 'bg-blue-50 text-blue-700 border-blue-200';
     }
 
-    // Client / Squadron Tracking View
     window.renderTracking = () => {
       const search = (document.getElementById('trackSearchInput')?.value || '').trim().toLowerCase();
       const squadronFilter = (document.getElementById('trackSquadronInput')?.value || '').trim().toLowerCase();
@@ -653,8 +808,10 @@
       `).join('');
     };
 
-    // Soldiers / Department Dashboard View
     window.renderDashboard = () => {
+      if (currentUserRole !== "soldier" && currentUserRole !== "superuser") return;
+
+      const canDelete = currentUserRole === "superuser";
       const search = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('statusFilter')?.value || 'ALL';
 
@@ -683,7 +840,6 @@
       document.getElementById('statLevelD').textContent = levelD;
       document.getElementById('statServiceable').textContent = serviceable;
 
-      // Render Debts Summary for Level D
       const debtsEl = document.getElementById('debtsSummaryList');
       const debtEntries = Object.entries(debtsBySquadron);
       if (debtEntries.length === 0) {
@@ -721,9 +877,10 @@
               <span class="font-bold text-slate-900 text-base">טייסת מוסרת: ${rec.clientName}</span>
               <span class="text-xs text-slate-500">מוסר: ${rec.contactPerson} | 📞 <a href="tel:${rec.clientPhone}" class="text-blue-600 underline">${rec.clientPhone}</a></span>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
               <span class="text-xs text-slate-400">${rec.submittedAtText || ''}</span>
-              ${rec.signature ? `<button onclick="openSigModal('${rec.id}')" class="text-xs bg-white border border-slate-300 hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✍️ צפה בחתימה</button>` : ''}
+              ${rec.signature ? `<button onclick="openSigModal('${rec.id}')" class="text-xs bg-white border border-slate-300 hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✍️ חתימה</button>` : ''}
+              ${canDelete ? `<button onclick="deleteLogRecord('${rec.id}', '${rec.refCode}')" class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold transition">🗑️ מחק מהלוג</button>` : ''}
             </div>
           </div>
 
@@ -748,12 +905,16 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <label class="text-xs text-slate-500 font-semibold">מצב שמישות:</label>
                     <select onchange="updateItemField('${rec.id}', ${idx}, 'status', this.value)"
                       class="text-xs font-bold rounded-xl px-3 py-2 border outline-none cursor-pointer ${getStatusBadgeClass(item.status)}">
                       ${STATUS_OPTIONS.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                     </select>
+                    <button type="button" onclick="sendItemWhatsAppNotification('${rec.id}', ${idx})"
+                      class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition">
+                      💬 שלח ל-WhatsApp
+                    </button>
                   </div>
                 </div>
               `;
@@ -764,6 +925,10 @@
     };
 
     window.updateItemField = async (docId, itemIndex, field, value) => {
+      if (currentUserRole !== "soldier" && currentUserRole !== "superuser") {
+        showToast('אין הרשאת עריכה למשתמש זה');
+        return;
+      }
       const rec = allRecords.find(r => r.id === docId);
       if (!rec) return;
       const updatedItems = [...rec.items];
@@ -784,6 +949,20 @@
         }
       } catch (err) {
         alert('שגיאה בעדכון: ' + err.message);
+      }
+    };
+
+    window.deleteLogRecord = async (docId, refCode) => {
+      if (currentUserRole !== "superuser") {
+        showToast('מחיקה מהלוג מותרת לסופר יוזר בלבד');
+        return;
+      }
+      if (!confirm(`למחוק לצמיתות את רשומה ${refCode} מהלוג?`)) return;
+      try {
+        await deleteDoc(doc(db, COLLECTION_NAME, docId));
+        showToast(`רשומה ${refCode} נמחקה מהלוג`);
+      } catch (err) {
+        alert('שגיאה במחיקה: ' + err.message);
       }
     };
 
