@@ -262,9 +262,9 @@
       ],
       "דרג ב'": [
         "מוסך סופה",
-        "מוסך מסק"ר",
+        "מוסך מסק\"ר",
         "פיילונים",
-        "נט"לים",
+        "נט\"לים",
         "ציוד נתיק"
       ]
     };
@@ -354,66 +354,26 @@
     let currentDemoRole = "soldier";
     let lastReceiptData = null;
 
-    function cloneSampleRecords() {
-      return JSON.parse(JSON.stringify(SAMPLE_RECORDS));
-    }
-
     function loadRecords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          allRecords = cloneSampleRecords();
-          saveRecords();
-        } else {
-          const parsed = JSON.parse(raw);
-          allRecords = Array.isArray(parsed) ? parsed : cloneSampleRecords();
-        }
-      } catch (err) {
-        console.error("Failed loading training records:", err);
-        allRecords = cloneSampleRecords();
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        allRecords = structuredClone(SAMPLE_RECORDS);
+        saveRecords();
+      } else {
+        allRecords = JSON.parse(raw);
       }
     }
 
     function saveRecords() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(allRecords));
-      } catch (err) {
-        console.error("Failed saving training records:", err);
-      }
-    }
-
-    function resetFiltersAndSearch() {
-      const ids = ['tierFilter', 'unitFilter', 'statusFilter', 'trackTierFilter', 'trackUnitFilter'];
-      ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = 'ALL';
-      });
-      populateUnitSelect(document.getElementById('trackUnitFilter'), 'ALL', true);
-      populateUnitSelect(document.getElementById('unitFilter'), 'ALL', true);
-      const searchEls = ['searchInput', 'trackSearchInput'];
-      searchEls.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allRecords));
     }
 
     window.resetTrainingDemo = () => {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (err) {
-        console.error("Failed removing localStorage key:", err);
-      }
-      lastReceiptData = null;
-      allRecords = cloneSampleRecords();
+      allRecords = structuredClone(SAMPLE_RECORDS);
       saveRecords();
-
-      if (typeof window.resetForNewSubmission === 'function') {
-        window.resetForNewSubmission();
-      }
-      resetFiltersAndSearch();
       renderDashboard();
       renderTracking();
-      showToast('נתוני ההדרכה והטופס אופסו למצב הדוגמה המקורי');
+      showToast('נתוני ההדרכה אופסו למצב הדוגמה המקורי');
     };
 
     window.setDemoRole = (role) => {
@@ -617,18 +577,14 @@
     });
 
     window.resetForNewSubmission = () => {
-      const formEl = document.getElementById('intakeForm');
-      if (formEl) formEl.reset();
-      const tierEl = document.getElementById('clientTier');
-      if (tierEl) tierEl.value = "דרג א'";
+      document.getElementById('intakeForm').reset();
       onTierChange();
-      const itemsContainer = document.getElementById('itemsContainer');
-      if (itemsContainer) itemsContainer.innerHTML = '';
+      document.getElementById('itemsContainer').innerHTML = '';
       addItemRow();
       clearSignature();
       updateDateDisplay();
-      document.getElementById('receiptCard')?.classList.add('hidden');
-      document.getElementById('formCard')?.classList.remove('hidden');
+      document.getElementById('receiptCard').classList.add('hidden');
+      document.getElementById('formCard').classList.remove('hidden');
       setTimeout(resizeCanvas, 50);
     };
 
