@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>קליטת ציוד ומעקב שמישות | ניהול מחלקה</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="קליטת ציוד" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -62,15 +68,24 @@
       <div id="formCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-8">
         <div class="border-b border-slate-100 pb-4 mb-6">
           <h2 class="text-2xl font-extrabold text-slate-900">טופס מסירת ציוד למחלקה</h2>
-          <p class="text-sm text-slate-500 mt-1">מלא את פרטי הטייסת המוסרת ואת רשימת הפריטים הנכנסים לבדיקה וטיפול.</p>
+          <p class="text-sm text-slate-500 mt-1">בחר את דרג המוסר (דרג א׳ או דרג ב׳) ומלא את רשימת הפריטים הנכנסים לבדיקה וטיפול.</p>
         </div>
 
         <form id="intakeForm" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">טייסת מוסרת: *</label>
-              <input type="text" id="clientName" required placeholder="לדוגמה: טייסת 101 / טייסת 119"
-                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
+              <label class="block text-sm font-semibold text-slate-700 mb-1">סיווג גורם מוסר (דרג) *</label>
+              <select id="clientTier" required onchange="onTierChange()"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none">
+                <option value="דרג א'">דרג א' (טייסות: 119, 201, 253, 113)</option>
+                <option value="דרג ב'">דרג ב' (מוסך סופה, מסק"ר, פיילונים, נט"לים, ציוד נתיק)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">טייסת / גורם מוסר: *</label>
+              <select id="clientName" required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none">
+              </select>
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1">שם איש קשר מוסר *</label>
@@ -82,7 +97,7 @@
               <input type="tel" id="clientPhone" required placeholder="050-0000000" dir="ltr"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-right focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
             </div>
-            <div>
+            <div class="md:col-span-2">
               <label class="block text-sm font-semibold text-slate-700 mb-1">תאריך ושעת מסירה</label>
               <input type="text" id="deliveryDateDisplay" readonly
                 class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600" />
@@ -149,15 +164,22 @@
     <!-- ==================== SQUADRON / CLIENT TRACKING VIEW (ROLE 1) ==================== -->
     <section id="trackingView" class="hidden max-w-4xl mx-auto space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <h2 class="text-xl font-extrabold text-slate-900">מעקב שמישות וסטטוס ציוד לטייסת</h2>
-        <p class="text-xs text-slate-500 mt-1">חפש לפי מספר סידורי, מספר אסמכתא או טייסת מוסרת כדי לראות את מצב השמישות העדכני של הציוד.</p>
+        <h2 class="text-xl font-extrabold text-slate-900">מעקב שמישות וסטטוס ציוד</h2>
+        <p class="text-xs text-slate-500 mt-1">סנן לפי דרג או גורם מוסר, או חפש לפי מספר סידורי ואסמכתא כדי לראות את מצב השמישות העדכני.</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+          <select id="trackTierFilter" onchange="onTrackTierFilterChange()"
+            class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-600">
+            <option value="ALL">כל הדרגים (דרג א' + דרג ב')</option>
+            <option value="דרג א'">דרג א' בלבד</option>
+            <option value="דרג ב'">דרג ב' בלבד</option>
+          </select>
+          <select id="trackUnitFilter" onchange="renderTracking()"
+            class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-600">
+            <option value="ALL">כל הטייסות והגורמים</option>
+          </select>
           <input type="text" id="trackSearchInput" oninput="renderTracking()"
-            placeholder="חפש לפי מספר סידורי, שם פריט או אסמכתא..."
-            class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600" />
-          <input type="text" id="trackSquadronInput" oninput="renderTracking()"
-            placeholder="סינון לפי טייסת מוסרת (לדוגמה: טייסת 101)..."
+            placeholder="חפש לפי מספר סידורי, פריט או אסמכתא..."
             class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600" />
         </div>
       </div>
@@ -174,7 +196,7 @@
       <div id="lockedDashboardNotice" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-3">
         <h2 class="text-xl font-extrabold text-slate-900">לוח הבקרה מוגן לפי הרשאות</h2>
         <p class="text-sm text-slate-600 max-w-lg mx-auto">
-          הרשאה 1 (טייסת) מאפשרת מילוי טופס ומעקב ציוד בלבד. לעריכת סטטוסים (הרשאה 2 - חייל) או ניהול ומחיקה מלאה (הרשאה 3 - סופר יוזר), התחבר לחשבונך.
+          הרשאה 1 (צפייה/טייסת) מאפשרת מילוי טופס ומעקב ציוד בלבד. לעריכת סטטוסים (הרשאה 2 - חייל) או ניהול ומחיקה מלאה (הרשאה 3 - סופר יוזר), התחבר לחשבונך.
         </p>
         <button onclick="openAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
           התחבר למערכת
@@ -189,14 +211,14 @@
               <h2 class="text-xl font-extrabold text-slate-900">לוח בקרה — ניהול שמישות וציוד נכנס</h2>
               <span id="dashboardRoleTag" class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">הרשאה 2: חייל</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">עדכון סטטוס שמישות שומר בענן ומאפשר שליחת עדכון WhatsApp למוסר.</p>
+            <p class="text-xs text-slate-500 mt-0.5">עדכון סטטוס שומר היסטוריית שינויים בענן, פותח מעקב פינוי לדרג ד׳ ומאפשר שליחת WhatsApp למוסר.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="copyClientDirectLink()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
               🔗 העתק קישור טופס מסירה
             </button>
             <button onclick="copyTrackingDirectLink()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-              🔍 העתק קישור מעקב לטייסת
+              🔍 העתק קישור מעקב
             </button>
           </div>
         </div>
@@ -223,8 +245,8 @@
 
         <!-- Debts Summary Card for Level D Evacuations -->
         <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים לדרג ד׳ לפי טייסת מוסרת</h3>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים לדרג ד׳ לפי גורם מוסר (דרג א׳ / דרג ב׳)</h3>
             <span class="text-xs text-rose-700">נפתח אוטומטית עבור פריטים בסטטוס "תקול מפונה לדרג ד"</span>
           </div>
           <div id="debtsSummaryList" class="flex flex-wrap gap-2 text-xs">
@@ -233,17 +255,27 @@
         </div>
 
         <!-- Filters -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
-          <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="חיפוש לפי טייסת מוסרת, איש קשר, דגם/פריט, מספר סידורי או אסמכתא..."
-            class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-600" />
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-3">
+          <select id="tierFilter" onchange="onDashboardTierFilterChange()"
+            class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
+            <option value="ALL">כל הדרגים (דרג א' + ב')</option>
+            <option value="דרג א'">דרג א' (טייסות)</option>
+            <option value="דרג ב'">דרג ב' (מוסכים וציוד)</option>
+          </select>
+          <select id="unitFilter" onchange="renderDashboard()"
+            class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
+            <option value="ALL">כל הלקוחות / טייסות</option>
+          </select>
           <select id="statusFilter" onchange="renderDashboard()"
-            class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none focus:border-blue-600">
+            class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
             <option value="ALL">כל הסטטוסים</option>
             <option value="התקבל">התקבל</option>
             <option value="תקול בעבודה בדרג ב">תקול בעבודה בדרג ב</option>
             <option value="תקול מפונה לדרג ד">תקול מפונה לדרג ד</option>
             <option value="שמיש חזר לטייסת">שמיש חזר לטייסת</option>
           </select>
+          <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="חיפוש סידורי, פריט, מוסר או אסמכתא..."
+            class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-600" />
         </div>
 
         <!-- Records List -->
@@ -320,13 +352,27 @@
       measurementId: "G-DR5QF5RHS1"
     };
 
-    // Role mapping by authenticated email:
-    // "superuser" = Role 3 (Full control + delete records)
-    // "soldier"   = Role 2 (Edit item status & tech notes + send WhatsApp update)
-    // Unauthenticated / default = Role 1 (Intake form + tracking view only)
+    // Standardized client / squadron groups
+    const CLIENT_GROUPS = {
+      "דרג א'": [
+        "טייסת 119",
+        "טייסת 201",
+        "טייסת 253",
+        "טייסת 113"
+      ],
+      "דרג ב'": [
+        "מוסך סופה",
+        "מוסך מסק\"ר",
+        "פיילונים",
+        "נט\"לים",
+        "ציוד נתיק"
+      ]
+    };
+
+    // Role mapping by authenticated email (lowercase)
     const ROLE_BY_EMAIL = {
       "ornahari99@gmail.com": "superuser",
-      "soldier1@example.com": "soldier"
+      "oris30459@gmail.com,golkree.so2@gmail.com": "soldier"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -343,8 +389,57 @@
 
     let allRecords = [];
     let lastReceiptData = null;
-    let currentUserRole = "viewer"; // "viewer" (Role 1) | "soldier" (Role 2) | "superuser" (Role 3)
+    let currentUserRole = "viewer"; // "viewer" | "soldier" | "superuser"
     let currentUserEmail = "";
+
+    function normalizeUnitName(raw) {
+      const clean = (raw || '').trim().replace(/\s+/g, ' ');
+      if (!clean) return 'לא צוין';
+      const numMatch = clean.match(/^(?:טייסת\s*)?(119|201|253|113)$/);
+      if (numMatch) return `טייסת ${numMatch[1]}`;
+      return clean;
+    }
+
+    function inferTierFromRecord(rec) {
+      if (rec.clientTier === "דרג א'" || rec.clientTier === "דרג ב'") return rec.clientTier;
+      const unit = normalizeUnitName(rec.clientName);
+      if (CLIENT_GROUPS["דרג א'"].includes(unit)) return "דרג א'";
+      if (CLIENT_GROUPS["דרג ב'"].includes(unit)) return "דרג ב'";
+      return "דרג א'";
+    }
+
+    function populateUnitSelect(selectEl, tierValue, includeAllOption = false) {
+      if (!selectEl) return;
+      const units = tierValue === "ALL"
+        ? [...CLIENT_GROUPS["דרג א'"], ...CLIENT_GROUPS["דרג ב'"]]
+        : (CLIENT_GROUPS[tierValue] || []);
+
+      let html = includeAllOption ? `<option value="ALL">כל הגורמים המוסרים</option>` : '';
+      html += units.map(u => `<option value="${u.replace(/"/g, '&quot;')}">${u}</option>`).join('');
+      selectEl.innerHTML = html;
+    }
+
+    window.onTierChange = () => {
+      const tier = document.getElementById('clientTier').value;
+      populateUnitSelect(document.getElementById('clientName'), tier, false);
+    };
+
+    window.onTrackTierFilterChange = () => {
+      const tier = document.getElementById('trackTierFilter').value;
+      populateUnitSelect(document.getElementById('trackUnitFilter'), tier, true);
+      renderTracking();
+    };
+
+    window.onDashboardTierFilterChange = () => {
+      const tier = document.getElementById('tierFilter').value;
+      populateUnitSelect(document.getElementById('unitFilter'), tier, true);
+      renderDashboard();
+    };
+
+    // Initialize unit dropdowns
+    onTierChange();
+    populateUnitSelect(document.getElementById('trackUnitFilter'), 'ALL', true);
+    populateUnitSelect(document.getElementById('unitFilter'), 'ALL', true);
 
     window.showToast = (msg) => {
       const el = document.getElementById('toast');
@@ -387,7 +482,7 @@
         lockedNotice.classList.add('hidden');
         activeContent.classList.remove('hidden');
       } else {
-        badge.textContent = "רמה 1: טייסת / מעקב";
+        badge.textContent = "רמה 1: צפייה / מסירה";
         badge.className = "bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full font-semibold";
         openAuthBtn.classList.remove('hidden');
         logoutBtn.classList.add('hidden');
@@ -605,6 +700,10 @@
       submitBtn.innerHTML = '<span>שומר נתונים בענן...</span>';
 
       try {
+        const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+        const clientTier = document.getElementById('clientTier').value;
+        const clientName = normalizeUnitName(document.getElementById('clientName').value);
+
         const items = Array.from(document.querySelectorAll('.item-row')).map(row => ({
           itemName: row.querySelector('[name="itemName"]').value.trim(),
           serialNumber: row.querySelector('[name="serialNumber"]').value.trim(),
@@ -612,16 +711,29 @@
           issue: row.querySelector('[name="issue"]').value.trim(),
           status: 'התקבל',
           debtOpenedLevelD: false,
-          techNote: ''
+          evacuatedAt: '',
+          evacRef: '',
+          techNote: '',
+          lastUpdatedAt: nowStr,
+          history: [
+            {
+              changedAt: nowStr,
+              byRole: 'intake',
+              byEmail: '',
+              fromStatus: '',
+              toStatus: 'התקבל',
+              note: 'קליטה ראשונית למחלקה'
+            }
+          ]
         }));
 
         const refCode = 'INT-' + Math.floor(100000 + Math.random() * 900000);
-        const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
         const signatureDataUrl = canvas.toDataURL('image/png');
 
         const record = {
           refCode,
-          clientName: document.getElementById('clientName').value.trim(),
+          clientTier,
+          clientName,
           contactPerson: document.getElementById('contactPerson').value.trim(),
           clientPhone: document.getElementById('clientPhone').value.trim(),
           submittedAtText: nowStr,
@@ -662,10 +774,11 @@
 
       document.getElementById('receiptSummary').innerHTML = `
         <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3.5 rounded-xl">
-          <div><span class="text-slate-500">טייסת מוסרת:</span> <strong>${record.clientName}</strong></div>
+          <div><span class="text-slate-500">דרג:</span> <strong>${record.clientTier}</strong></div>
+          <div><span class="text-slate-500">טייסת / גורם מוסר:</span> <strong>${record.clientName}</strong></div>
           <div><span class="text-slate-500">מוסר:</span> <strong>${record.contactPerson}</strong></div>
           <div><span class="text-slate-500">טלפון:</span> <strong>${record.clientPhone}</strong></div>
-          <div><span class="text-slate-500">תאריך:</span> <strong>${record.submittedAtText}</strong></div>
+          <div class="col-span-2"><span class="text-slate-500">תאריך:</span> <strong>${record.submittedAtText}</strong></div>
         </div>
         <div class="space-y-2 pt-2">${itemsHtml}</div>
       `;
@@ -673,6 +786,7 @@
 
     window.resetForNewSubmission = () => {
       document.getElementById('intakeForm').reset();
+      onTierChange();
       document.getElementById('itemsContainer').innerHTML = '';
       addItemRow();
       clearSignature();
@@ -686,7 +800,7 @@
       if (!lastReceiptData) return;
       const r = lastReceiptData;
       const itemsLines = r.items.map((it, i) => `${i + 1}. ${it.itemName} | סידורי: ${it.serialNumber} | כמות: ${it.quantity} - ${it.issue}`).join('\n');
-      const text = `✅ *אישור מסירת ציוד למחלקה*\nאסמכתא: *${r.refCode}*\nתאריך: ${r.submittedAtText}\nטייסת מוסרת: *${r.clientName}* (${r.contactPerson})\n\n*פריטים שנמסרו:*\n${itemsLines}`;
+      const text = `✅ *אישור מסירת ציוד למחלקה*\nאסמכתא: *${r.refCode}*\nתאריך: ${r.submittedAtText}\nסיווג: *${r.clientTier}* | גורם מוסר: *${r.clientName}* (${r.contactPerson})\n\n*פריטים שנמסרו:*\n${itemsLines}`;
       navigator.clipboard.writeText(text);
       showToast('נוסח האישור הועתק! אפשר להדביק ב-WhatsApp');
     };
@@ -705,13 +819,17 @@
       const item = (rec.items || [])[itemIndex];
       if (!item) return;
 
+      const tier = inferTierFromRecord(rec);
+      const unitName = normalizeUnitName(rec.clientName);
       const phone = formatWhatsAppPhone(rec.clientPhone);
+
       const msg = [
         `🔔 *עדכון סטטוס פריט — מערכת מעקב שמישות*`,
         `אסמכתא: *${rec.refCode}*`,
-        `טייסת מוסרת: *${rec.clientName}*`,
+        `גורם מוסר: *${unitName}* (${tier})`,
         `פריט: *${item.itemName}* (סידורי: *${item.serialNumber}*, כמות: ${item.quantity})`,
         `סטטוס עדכני: *${item.status}*`,
+        item.status === 'תקול מפונה לדרג ד' && item.evacRef ? `אסמכתת פינוי לדרג ד׳: *${item.evacRef}*` : '',
         item.techNote ? `הערת מחלקה: ${item.techNote}` : ''
       ].filter(Boolean).join('\n');
 
@@ -733,7 +851,7 @@
       const url = new URL(window.location.href);
       url.searchParams.set('mode', 'tracking');
       navigator.clipboard.writeText(url.toString());
-      showToast('קישור מעקב ציוד לטייסת הועתק ללוח!');
+      showToast('קישור מעקב ציוד הועתק ללוח!');
     };
 
     const q = query(collection(db, COLLECTION_NAME), orderBy("createdAt", "desc"));
@@ -755,25 +873,30 @@
     }
 
     window.renderTracking = () => {
+      const tierFilter = document.getElementById('trackTierFilter')?.value || 'ALL';
+      const unitFilter = document.getElementById('trackUnitFilter')?.value || 'ALL';
       const search = (document.getElementById('trackSearchInput')?.value || '').trim().toLowerCase();
-      const squadronFilter = (document.getElementById('trackSquadronInput')?.value || '').trim().toLowerCase();
       const listEl = document.getElementById('trackingList');
       if (!listEl) return;
 
       const rows = [];
       allRecords.forEach(rec => {
-        const squadronName = rec.clientName || '';
-        if (squadronFilter && !squadronName.toLowerCase().includes(squadronFilter)) return;
+        const tier = inferTierFromRecord(rec);
+        const unitName = normalizeUnitName(rec.clientName);
+
+        if (tierFilter !== 'ALL' && tier !== tierFilter) return;
+        if (unitFilter !== 'ALL' && unitName !== unitFilter) return;
 
         (rec.items || []).forEach(it => {
           const matchesSearch = !search || [
-            rec.refCode, squadronName, it.itemName, it.serialNumber, it.issue, it.status
+            rec.refCode, tier, unitName, it.itemName, it.serialNumber, it.issue, it.status, it.evacRef
           ].join(' ').toLowerCase().includes(search);
 
           if (matchesSearch) {
             rows.push({
               refCode: rec.refCode,
-              squadronName,
+              tier,
+              unitName,
               submittedAtText: rec.submittedAtText || '',
               item: it
             });
@@ -791,14 +914,21 @@
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${r.refCode}</span>
+              <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">${r.tier}</span>
               <span class="font-bold text-slate-900">${r.item.itemName}</span>
               <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">סידורי: ${r.item.serialNumber}</span>
               <span class="text-xs text-slate-500">כמות: ${r.item.quantity}</span>
             </div>
             <div class="text-xs text-slate-600">
-              <strong>טייסת מוסרת:</strong> ${r.squadronName} | <strong>נקלט:</strong> ${r.submittedAtText}
+              <strong>גורם מוסר:</strong> ${r.unitName} | <strong>נקלט:</strong> ${r.submittedAtText}
+              ${r.item.lastUpdatedAt ? ` | <strong>עודכן לאחרונה:</strong> ${r.item.lastUpdatedAt}` : ''}
             </div>
             <div class="text-xs text-slate-600"><strong>תקלה / טיפול:</strong> ${r.item.issue}</div>
+            ${r.item.status === 'תקול מפונה לדרג ד' && (r.item.evacuatedAt || r.item.evacRef) ? `
+              <div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1 inline-block mt-1">
+                פינוי לדרג ד׳${r.item.evacuatedAt ? ` (${r.item.evacuatedAt})` : ''}${r.item.evacRef ? ` | אסמכתת פינוי: <strong>${r.item.evacRef}</strong>` : ''}
+              </div>
+            ` : ''}
             ${r.item.techNote ? `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 inline-block mt-1">עדכון מחלקה: ${r.item.techNote}</div>` : ''}
           </div>
           <div>
@@ -808,18 +938,28 @@
       `).join('');
     };
 
+    window.toggleItemHistory = (historyElId) => {
+      const el = document.getElementById(historyElId);
+      if (el) el.classList.toggle('hidden');
+    };
+
     window.renderDashboard = () => {
       if (currentUserRole !== "soldier" && currentUserRole !== "superuser") return;
 
       const canDelete = currentUserRole === "superuser";
-      const search = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const tierFilter = document.getElementById('tierFilter')?.value || 'ALL';
+      const unitFilter = document.getElementById('unitFilter')?.value || 'ALL';
       const statusFilter = document.getElementById('statusFilter')?.value || 'ALL';
+      const search = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
 
       let total = 0, levelB = 0, levelD = 0, serviceable = 0;
-      const debtsBySquadron = {};
+      const debtsByUnit = {};
 
       allRecords.forEach(rec => {
-        const squadronName = rec.clientName || 'טייסת לא צוינה';
+        const tier = inferTierFromRecord(rec);
+        const unitName = normalizeUnitName(rec.clientName);
+        const debtKey = `${unitName} (${tier})`;
+
         (rec.items || []).forEach(it => {
           const qty = Number(it.quantity) || 1;
           total += qty;
@@ -828,7 +968,7 @@
             levelB += qty;
           } else if (it.status === 'תקול מפונה לדרג ד') {
             levelD += qty;
-            debtsBySquadron[squadronName] = (debtsBySquadron[squadronName] || 0) + qty;
+            debtsByUnit[debtKey] = (debtsByUnit[debtKey] || 0) + qty;
           } else if (it.status === 'שמיש חזר לטייסת') {
             serviceable += qty;
           }
@@ -841,25 +981,32 @@
       document.getElementById('statServiceable').textContent = serviceable;
 
       const debtsEl = document.getElementById('debtsSummaryList');
-      const debtEntries = Object.entries(debtsBySquadron);
+      const debtEntries = Object.entries(debtsByUnit);
       if (debtEntries.length === 0) {
         debtsEl.innerHTML = `<span class="text-rose-800/70">אין חובות פתוחים לדרג ד׳ כרגע.</span>`;
       } else {
-        debtsEl.innerHTML = debtEntries.map(([sq, count]) => `
+        debtsEl.innerHTML = debtEntries.map(([unitLabel, count]) => `
           <span class="bg-white border border-rose-300 text-rose-900 font-bold px-3 py-1.5 rounded-xl shadow-2xs">
-            ${sq}: ${count} פריטים בחוב לדרג ד׳
+            ${unitLabel}: ${count} פריטים בחוב לדרג ד׳
           </span>
         `).join('');
       }
 
       const listEl = document.getElementById('recordsList');
       const filtered = allRecords.filter(rec => {
+        const tier = inferTierFromRecord(rec);
+        const unitName = normalizeUnitName(rec.clientName);
+
+        if (tierFilter !== 'ALL' && tier !== tierFilter) return false;
+        if (unitFilter !== 'ALL' && unitName !== unitFilter) return false;
+
         const matchesStatus = statusFilter === 'ALL' || (rec.items || []).some(it => it.status === statusFilter);
         if (!matchesStatus) return false;
+
         if (!search) return true;
         const haystack = [
-          rec.refCode, rec.clientName, rec.contactPerson, rec.clientPhone,
-          ...(rec.items || []).map(i => `${i.itemName} ${i.serialNumber} ${i.issue} ${i.status}`)
+          rec.refCode, tier, unitName, rec.contactPerson, rec.clientPhone,
+          ...(rec.items || []).map(i => `${i.itemName} ${i.serialNumber} ${i.issue} ${i.status} ${i.evacRef || ''}`)
         ].join(' ').toLowerCase();
         return haystack.includes(search);
       });
@@ -869,59 +1016,104 @@
         return;
       }
 
-      listEl.innerHTML = filtered.map(rec => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="font-mono text-xs font-bold bg-slate-800 text-white px-2.5 py-1 rounded-lg">${rec.refCode}</span>
-              <span class="font-bold text-slate-900 text-base">טייסת מוסרת: ${rec.clientName}</span>
-              <span class="text-xs text-slate-500">מוסר: ${rec.contactPerson} | 📞 <a href="tel:${rec.clientPhone}" class="text-blue-600 underline">${rec.clientPhone}</a></span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-400">${rec.submittedAtText || ''}</span>
-              ${rec.signature ? `<button onclick="openSigModal('${rec.id}')" class="text-xs bg-white border border-slate-300 hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✍️ חתימה</button>` : ''}
-              ${canDelete ? `<button onclick="deleteLogRecord('${rec.id}', '${rec.refCode}')" class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold transition">🗑️ מחק מהלוג</button>` : ''}
-            </div>
-          </div>
+      listEl.innerHTML = filtered.map(rec => {
+        const tier = inferTierFromRecord(rec);
+        const unitName = normalizeUnitName(rec.clientName);
 
-          <div class="divide-y divide-slate-100">
-            ${(rec.items || []).map((item, idx) => {
-              const isLevelD = item.status === 'תקול מפונה לדרג ד';
-              return `
-                <div class="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${isLevelD ? 'bg-rose-50/30' : ''}">
-                  <div class="space-y-1 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-bold text-slate-800">${item.itemName}</span>
-                      <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">סידורי: ${item.serialNumber}</span>
-                      <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">כמות: ${item.quantity}</span>
-                      ${isLevelD ? `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-0.5 rounded-full">⚠️ חוב פתוח מול ${rec.clientName} (דרג ד׳)</span>` : ''}
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono text-xs font-bold bg-slate-800 text-white px-2.5 py-1 rounded-lg">${rec.refCode}</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${tier === "דרג א'" ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800'}">${tier}</span>
+                <span class="font-bold text-slate-900 text-base">${unitName}</span>
+                <span class="text-xs text-slate-500">מוסר: ${rec.contactPerson} | 📞 <a href="tel:${rec.clientPhone}" class="text-blue-600 underline">${rec.clientPhone}</a></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400">${rec.submittedAtText || ''}</span>
+                ${rec.signature ? `<button onclick="openSigModal('${rec.id}')" class="text-xs bg-white border border-slate-300 hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">✍️ חתימה</button>` : ''}
+                ${canDelete ? `<button onclick="deleteLogRecord('${rec.id}', '${rec.refCode}')" class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold transition">🗑️ מחק מהלוג</button>` : ''}
+              </div>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              ${(rec.items || []).map((item, idx) => {
+                const isLevelD = item.status === 'תקול מפונה לדרג ד';
+                const historyId = `hist_${rec.id}_${idx}`;
+                const historyList = Array.isArray(item.history) ? item.history : [];
+
+                return `
+                  <div class="p-4 space-y-3 ${isLevelD ? 'bg-rose-50/30' : ''}">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-bold text-slate-800">${item.itemName}</span>
+                          <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">סידורי: ${item.serialNumber}</span>
+                          <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">כמות: ${item.quantity}</span>
+                          ${isLevelD ? `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-0.5 rounded-full">⚠️ חוב פתוח מול ${unitName} (דרג ד׳)</span>` : ''}
+                        </div>
+                        <div class="text-xs text-slate-600">פירוט התקלה: <strong>${item.issue}</strong></div>
+
+                        ${isLevelD ? `
+                          <div class="flex flex-wrap items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl p-2 max-w-xl">
+                            <span class="text-xs font-bold text-rose-900">מעקב פינוי דרג ד׳:</span>
+                            <span class="text-xs text-rose-800">${item.evacuatedAt ? `פונה ב-${item.evacuatedAt}` : 'פונה לדרג ד׳'}</span>
+                            <input type="text" value="${(item.evacRef || '').replace(/"/g, '&quot;')}"
+                              onchange="updateItemField('${rec.id}', ${idx}, 'evacRef', this.value)"
+                              placeholder="הזן מס׳ אסמכתת פינוי / תעודה לדרג ד׳..."
+                              class="flex-1 min-w-[180px] text-xs bg-white border border-rose-300 rounded-lg px-2.5 py-1 outline-none focus:border-rose-500" />
+                          </div>
+                        ` : ''}
+
+                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                          <input type="text" value="${(item.techNote || '').replace(/"/g, '&quot;')}"
+                            onchange="updateItemField('${rec.id}', ${idx}, 'techNote', this.value)"
+                            placeholder="הוסף הערת טכנאי / עדכון שמישות..."
+                            class="w-full max-w-md text-xs bg-amber-50/60 border border-amber-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-500" />
+                          <button type="button" onclick="toggleItemHistory('${historyId}')"
+                            class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg transition">
+                            🕒 היסטוריית שינויים (${historyList.length})
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-2">
+                        <label class="text-xs text-slate-500 font-semibold">מצב שמישות:</label>
+                        <select onchange="updateItemField('${rec.id}', ${idx}, 'status', this.value)"
+                          class="text-xs font-bold rounded-xl px-3 py-2 border outline-none cursor-pointer ${getStatusBadgeClass(item.status)}">
+                          ${STATUS_OPTIONS.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                        <button type="button" onclick="sendItemWhatsAppNotification('${rec.id}', ${idx})"
+                          class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition">
+                          💬 שלח ל-WhatsApp
+                        </button>
+                      </div>
                     </div>
-                    <div class="text-xs text-slate-600">פירוט התקלה: <strong>${item.issue}</strong></div>
-                    <div class="pt-1">
-                      <input type="text" value="${(item.techNote || '').replace(/"/g, '&quot;')}"
-                        onchange="updateItemField('${rec.id}', ${idx}, 'techNote', this.value)"
-                        placeholder="הוסף הערת טכנאי / עדכון שמישות..."
-                        class="w-full max-w-md text-xs bg-amber-50/60 border border-amber-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-500" />
+
+                    <!-- Collapsible Change History Log -->
+                    <div id="${historyId}" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs">
+                      <div class="font-bold text-slate-700">יומן שינויים לפריט (${item.itemName} — ${item.serialNumber}):</div>
+                      ${historyList.length === 0
+                        ? `<div class="text-slate-400">אין שינויים מתועדים מעבר לקליטה הראשונית.</div>`
+                        : historyList.map(h => `
+                          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-1.5">
+                            <div>
+                              <span class="font-semibold text-slate-800">${h.fromStatus ? `${h.fromStatus} ← ${h.toStatus}` : h.toStatus}</span>
+                              ${h.note ? `<span class="text-slate-600"> — ${h.note}</span>` : ''}
+                            </div>
+                            <div class="text-slate-400">
+                              ${h.changedAt || ''} ${h.byEmail ? `(${h.byEmail})` : ''}
+                            </div>
+                          </div>
+                        `).join('')}
                     </div>
                   </div>
-
-                  <div class="flex flex-wrap items-center gap-2">
-                    <label class="text-xs text-slate-500 font-semibold">מצב שמישות:</label>
-                    <select onchange="updateItemField('${rec.id}', ${idx}, 'status', this.value)"
-                      class="text-xs font-bold rounded-xl px-3 py-2 border outline-none cursor-pointer ${getStatusBadgeClass(item.status)}">
-                      ${STATUS_OPTIONS.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-                    </select>
-                    <button type="button" onclick="sendItemWhatsAppNotification('${rec.id}', ${idx})"
-                      class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl transition">
-                      💬 שלח ל-WhatsApp
-                    </button>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+                `;
+              }).join('')}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     };
 
     window.updateItemField = async (docId, itemIndex, field, value) => {
@@ -931,21 +1123,47 @@
       }
       const rec = allRecords.find(r => r.id === docId);
       if (!rec) return;
-      const updatedItems = [...rec.items];
-      const currentItem = { ...updatedItems[itemIndex], [field]: value };
 
-      if (field === 'status' && value === 'תקול מפונה לדרג ד') {
-        currentItem.debtOpenedLevelD = true;
+      const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+      const updatedItems = [...rec.items];
+      const prevItem = updatedItems[itemIndex];
+      const currentItem = { ...prevItem, [field]: value, lastUpdatedAt: nowStr };
+
+      const historyEntry = {
+        changedAt: nowStr,
+        byRole: currentUserRole,
+        byEmail: currentUserEmail,
+        fromStatus: prevItem.status,
+        toStatus: field === 'status' ? value : prevItem.status,
+        note: ''
+      };
+
+      if (field === 'status') {
+        if (value === 'תקול מפונה לדרג ד') {
+          currentItem.debtOpenedLevelD = true;
+          if (!currentItem.evacuatedAt) {
+            currentItem.evacuatedAt = nowStr;
+          }
+          historyEntry.note = 'נפתח מעקב פינוי וחוב לדרג ד׳';
+        } else {
+          historyEntry.note = 'עדכון סטטוס שמישות';
+        }
+      } else if (field === 'techNote') {
+        historyEntry.note = value ? `הערת טכנאי: ${value}` : 'הערת טכנאי נוקתה';
+      } else if (field === 'evacRef') {
+        historyEntry.note = value ? `עודכנה אסמכתת פינוי לדרג ד׳: ${value}` : 'אסמכתת פינוי לדרג ד׳ נוקתה';
       }
 
+      const prevHistory = Array.isArray(prevItem.history) ? prevItem.history : [];
+      currentItem.history = [...prevHistory, historyEntry];
       updatedItems[itemIndex] = currentItem;
 
       try {
         await updateDoc(doc(db, COLLECTION_NAME, docId), { items: updatedItems });
         if (field === 'status' && value === 'תקול מפונה לדרג ד') {
-          showToast(`נפתח חוב לדרג ד׳ מול ${rec.clientName}`);
+          showToast(`נפתח חוב ומעקב פינוי לדרג ד׳ מול ${normalizeUnitName(rec.clientName)}`);
         } else {
-          showToast('העדכון נשמר בענן');
+          showToast('העדכון נשמר ותועד בהיסטוריית השינויים');
         }
       } catch (err) {
         alert('שגיאה בעדכון: ' + err.message);
@@ -970,13 +1188,23 @@
       const rec = allRecords.find(r => r.id === docId);
       if (!rec || !rec.signature) return;
       document.getElementById('sigModalImg').src = rec.signature;
-      document.getElementById('sigModalMeta').textContent = `טייסת מוסרת: ${rec.clientName} — נחתם ע״י ${rec.contactPerson} (${rec.submittedAtText})`;
+      document.getElementById('sigModalMeta').textContent = `${inferTierFromRecord(rec)} | ${normalizeUnitName(rec.clientName)} — נחתם ע״י ${rec.contactPerson} (${rec.submittedAtText})`;
       document.getElementById('sigModal').classList.remove('hidden');
     };
 
     window.closeSigModal = () => {
       document.getElementById('sigModal').classList.add('hidden');
     };
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('SW registration failed:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
