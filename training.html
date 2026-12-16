@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>׳”׳“׳¨׳›׳” ׳•׳”׳“׳’׳׳” ג€” ׳׳¢׳¨׳›׳× ׳§׳׳™׳˜׳× ׳¦׳™׳•׳“ ׳•׳׳¢׳§׳‘ ׳©׳׳™׳©׳•׳×</title>
+  <title>הדרכה והדגמה — מערכת קליטת ציוד ומעקב שמישות</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -20,18 +20,18 @@
   <!-- Training Sandbox Banner -->
   <div class="bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2 no-print border-b border-amber-500">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span>נ“ ׳¡׳‘׳™׳‘׳× ׳”׳“׳¨׳›׳” ׳•׳”׳“׳’׳׳” ׳‘׳׳‘׳“ (׳©׳׳™׳¨׳” ׳׳§׳•׳׳™׳× ׳‘׳“׳₪׳“׳₪׳ ג€” ׳׳™׳ ׳” ׳׳©׳₪׳™׳¢׳” ׳¢׳ ׳”׳׳¢׳¨׳›׳× ׳”׳₪׳¢׳™׳׳”)</span>
+      <span>🎓 סביבת הדרכה והדגמה בלבד (שמירה מקומית בדפדפן — אינה משפיעה על המערכת הפעילה)</span>
       <div class="flex flex-wrap items-center gap-2">
-        <label class="text-xs font-extrabold">׳¡׳™׳׳•׳׳¦׳™׳™׳× ׳”׳¨׳©׳׳”:</label>
+        <label class="text-xs font-extrabold">סימולציית הרשאה:</label>
         <select id="demoRoleSelect" onchange="setDemoRole(this.value)"
           class="bg-white text-slate-900 text-xs font-bold rounded-lg px-2.5 py-1 border border-amber-600 outline-none">
-          <option value="viewer">׳¨׳׳” 1: ׳¦׳₪׳™׳™׳” / ׳׳¡׳™׳¨׳”</option>
-          <option value="soldier" selected>׳¨׳׳” 2: ׳—׳™׳™׳ (׳¢׳“׳›׳•׳ + WhatsApp)</option>
-          <option value="superuser">׳¨׳׳” 3: ׳¡׳•׳₪׳¨ ׳™׳•׳–׳¨ (׳›׳•׳׳ ׳׳—׳™׳§׳”)</option>
+          <option value="viewer">רמה 1: צפייה / מסירה</option>
+          <option value="soldier" selected>רמה 2: חייל (עדכון + WhatsApp)</option>
+          <option value="superuser">רמה 3: סופר יוזר (כולל מחיקה)</option>
         </select>
         <button type="button" onclick="resetTrainingDemo()"
           class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-lg transition">
-          ג†÷ ׳׳™׳₪׳•׳¡ ׳ ׳×׳•׳ ׳™ ׳”׳“׳¨׳›׳”
+          ↺ איפוס נתוני הדרכה
         </button>
       </div>
     </div>
@@ -41,26 +41,26 @@
   <header class="bg-slate-900 text-white shadow-md no-print sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-lg">נ› ן¸</div>
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-lg">🛠️</div>
         <div>
-          <h1 class="font-bold text-lg leading-tight">׳׳¢׳¨׳›׳× ׳§׳׳™׳˜׳× ׳¦׳™׳•׳“ ׳•׳׳¢׳§׳‘ ׳©׳׳™׳©׳•׳× ג€” ׳”׳“׳¨׳›׳”</h1>
+          <h1 class="font-bold text-lg leading-tight">מערכת קליטת ציוד ומעקב שמישות — הדרכה</h1>
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
             <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
-            <span>׳׳¦׳‘ ׳”׳“׳’׳׳” ׳׳§׳•׳׳™</span>
-            <span id="roleBadge" class="bg-blue-600 text-white px-2.5 py-0.5 rounded-full font-bold">׳¨׳׳” 2: ׳—׳™׳™׳</span>
+            <span>מצב הדגמה מקומי</span>
+            <span id="roleBadge" class="bg-blue-600 text-white px-2.5 py-0.5 rounded-full font-bold">רמה 2: חייל</span>
           </div>
         </div>
       </div>
 
       <nav class="flex flex-wrap items-center gap-1.5 bg-slate-800 p-1 rounded-xl">
         <button id="tabClientBtn" onclick="switchView('client')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          ׳˜׳•׳₪׳¡ ׳׳¡׳™׳¨׳”
+          טופס מסירה
         </button>
         <button id="tabTrackingBtn" onclick="switchView('tracking')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          ׳׳¢׳§׳‘ ׳¦׳™׳•׳“
+          מעקב ציוד
         </button>
         <button id="tabAdminBtn" onclick="switchView('admin')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white transition">
-          ׳׳•׳— ׳‘׳§׳¨׳”
+          לוח בקרה
         </button>
       </nav>
     </div>
@@ -72,38 +72,38 @@
     <section id="clientView" class="hidden max-w-3xl mx-auto">
       <div id="formCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-8">
         <div class="border-b border-slate-100 pb-4 mb-6">
-          <h2 class="text-2xl font-extrabold text-slate-900">׳˜׳•׳₪׳¡ ׳׳¡׳™׳¨׳× ׳¦׳™׳•׳“ ׳׳׳—׳׳§׳” (׳”׳“׳’׳׳”)</h2>
-          <p class="text-sm text-slate-500 mt-1">׳‘׳—׳¨ ׳“׳¨׳’ ׳•׳׳׳—׳¨ ׳׳›׳ ׳׳× ׳”׳׳§׳•׳— ׳”׳׳•׳¡׳¨ ׳׳×׳•׳ ׳”׳¨׳©׳™׳׳” ׳”׳׳×׳׳™׳׳”.</p>
+          <h2 class="text-2xl font-extrabold text-slate-900">טופס מסירת ציוד למחלקה (הדגמה)</h2>
+          <p class="text-sm text-slate-500 mt-1">בחר דרג ולאחר מכן את הלקוח המוסר מתוך הרשימה המתאימה.</p>
         </div>
 
         <form id="intakeForm" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">׳“׳¨׳’ *</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">דרג *</label>
               <select id="clientTier" required onchange="onTierChange()"
                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none">
-                <option value="׳“׳¨׳’ ׳'">׳“׳¨׳’ ׳'</option>
-                <option value="׳“׳¨׳’ ׳‘'">׳“׳¨׳’ ׳‘'</option>
+                <option value="דרג א'">דרג א'</option>
+                <option value="דרג ב'">דרג ב'</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">׳׳§׳•׳— ׳׳•׳¡׳¨ *</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">לקוח מוסר *</label>
               <select id="clientName" required
                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none">
               </select>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">׳©׳ ׳׳™׳© ׳§׳©׳¨ ׳׳•׳¡׳¨ *</label>
-              <input type="text" id="contactPerson" required placeholder="׳©׳ ׳׳׳ ׳©׳ ׳”׳׳•׳¡׳¨"
+              <label class="block text-sm font-semibold text-slate-700 mb-1">שם איש קשר מוסר *</label>
+              <input type="text" id="contactPerson" required placeholder="שם מלא של המוסר"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">׳˜׳׳₪׳•׳ ׳׳™׳¦׳™׳¨׳× ׳§׳©׳¨ *</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">טלפון ליצירת קשר *</label>
               <input type="tel" id="clientPhone" required placeholder="050-0000000" dir="ltr"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-right focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none" />
             </div>
             <div class="md:col-span-2">
-              <label class="block text-sm font-semibold text-slate-700 mb-1">׳×׳׳¨׳™׳ ׳•׳©׳¢׳× ׳׳¡׳™׳¨׳”</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">תאריך ושעת מסירה</label>
               <input type="text" id="deliveryDateDisplay" readonly
                 class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600" />
             </div>
@@ -111,10 +111,10 @@
 
           <div class="pt-2">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg font-bold text-slate-900">׳₪׳¨׳™׳˜׳™׳ ׳©׳ ׳׳¡׳¨׳™׳ (<span id="itemsCountBadge">1</span>)</h3>
+              <h3 class="text-lg font-bold text-slate-900">פריטים שנמסרים (<span id="itemsCountBadge">1</span>)</h3>
               <button type="button" onclick="addItemRow()"
                 class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-sm px-3.5 py-2 rounded-xl transition">
-                <span>+ ׳”׳•׳¡׳£ ׳₪׳¨׳™׳˜ ׳ ׳•׳¡׳£</span>
+                <span>+ הוסף פריט נוסף</span>
               </button>
             </div>
             <div id="itemsContainer" class="space-y-4"></div>
@@ -122,9 +122,9 @@
 
           <div class="pt-2">
             <div class="flex items-center justify-between mb-1.5">
-              <label class="block text-sm font-semibold text-slate-700">׳—׳×׳™׳׳× ׳”׳׳•׳¡׳¨ *</label>
+              <label class="block text-sm font-semibold text-slate-700">חתימת המוסר *</label>
               <button type="button" onclick="clearSignature()" class="text-xs text-rose-600 hover:underline font-medium">
-                ׳ ׳§׳” ׳—׳×׳™׳׳”
+                נקה חתימה
               </button>
             </div>
             <div class="border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden">
@@ -135,7 +135,7 @@
           <div class="pt-2">
             <button type="submit"
               class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-sm transition text-base">
-              ׳׳©׳¨ ׳•׳©׳׳— ׳×׳¢׳•׳“׳× ׳׳¡׳™׳¨׳” (׳”׳“׳’׳׳”)
+              אשר ושלח תעודת מסירה (הדגמה)
             </button>
           </div>
         </form>
@@ -143,17 +143,17 @@
 
       <div id="receiptCard" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 p-6 md:p-8">
         <div class="text-center border-b border-slate-100 pb-6">
-          <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">ג“</div>
-          <h2 class="text-2xl font-extrabold text-slate-900">׳”׳¦׳™׳•׳“ ׳ ׳§׳׳˜ ׳‘׳¡׳‘׳™׳‘׳× ׳”׳”׳“׳¨׳›׳”!</h2>
-          <p class="text-sm text-slate-500 mt-1">׳׳¡׳₪׳¨ ׳׳¡׳׳›׳×׳: <span id="receiptRef" class="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded"></span></p>
+          <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">✓</div>
+          <h2 class="text-2xl font-extrabold text-slate-900">הציוד נקלט בסביבת ההדרכה!</h2>
+          <p class="text-sm text-slate-500 mt-1">מספר אסמכתא: <span id="receiptRef" class="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded"></span></p>
         </div>
         <div id="receiptSummary" class="py-5 space-y-3 text-sm"></div>
         <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100 no-print">
           <button onclick="resetForNewSubmission()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
-            ׳׳¡׳™׳¨׳” ׳—׳“׳©׳” ׳׳”׳“׳’׳׳”
+            מסירה חדשה להדגמה
           </button>
           <button onclick="switchView('admin')" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
-            ׳¢׳‘׳•׳¨ ׳׳׳•׳— ׳”׳‘׳§׳¨׳”
+            עבור ללוח הבקרה
           </button>
         </div>
       </div>
@@ -162,20 +162,20 @@
     <!-- ==================== TRACKING VIEW ==================== -->
     <section id="trackingView" class="hidden max-w-4xl mx-auto space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <h2 class="text-xl font-extrabold text-slate-900">׳׳¢׳§׳‘ ׳©׳׳™׳©׳•׳× ׳•׳¡׳˜׳˜׳•׳¡ ׳¦׳™׳•׳“ (׳”׳“׳’׳׳”)</h2>
+        <h2 class="text-xl font-extrabold text-slate-900">מעקב שמישות וסטטוס ציוד (הדגמה)</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
           <select id="trackTierFilter" onchange="onTrackTierFilterChange()"
             class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-600">
-            <option value="ALL">׳›׳ ׳”׳“׳¨׳’׳™׳</option>
-            <option value="׳“׳¨׳’ ׳'">׳“׳¨׳’ ׳'</option>
-            <option value="׳“׳¨׳’ ׳‘'">׳“׳¨׳’ ׳‘'</option>
+            <option value="ALL">כל הדרגים</option>
+            <option value="דרג א'">דרג א'</option>
+            <option value="דרג ב'">דרג ב'</option>
           </select>
           <select id="trackUnitFilter" onchange="renderTracking()"
             class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-600">
-            <option value="ALL">׳›׳ ׳”׳׳§׳•׳—׳•׳×</option>
+            <option value="ALL">כל הלקוחות</option>
           </select>
           <input type="text" id="trackSearchInput" oninput="renderTracking()"
-            placeholder="׳—׳₪׳© ׳׳₪׳™ ׳׳¡׳₪׳¨ ׳¡׳™׳“׳•׳¨׳™, ׳₪׳¨׳™׳˜ ׳׳• ׳׳¡׳׳›׳×׳..."
+            placeholder="חפש לפי מספר סידורי, פריט או אסמכתא..."
             class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-600" />
         </div>
       </div>
@@ -185,36 +185,36 @@
     <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
     <section id="adminView" class="space-y-6">
       <div id="lockedDashboardNotice" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-3">
-        <h2 class="text-xl font-extrabold text-slate-900">׳‘׳׳¦׳‘ "׳¨׳׳” 1: ׳¦׳₪׳™׳™׳” / ׳׳¡׳™׳¨׳”" ׳׳•׳— ׳”׳‘׳§׳¨׳” ׳¡׳’׳•׳¨</h2>
+        <h2 class="text-xl font-extrabold text-slate-900">במצב "רמה 1: צפייה / מסירה" לוח הבקרה סגור</h2>
         <p class="text-sm text-slate-600 max-w-lg mx-auto">
-          ׳›׳“׳™ ׳׳”׳“׳’׳™׳ ׳¢׳¨׳™׳›׳× ׳¡׳˜׳˜׳•׳¡׳™׳ ׳׳• ׳׳—׳™׳§׳” ׳׳”׳׳•׳’ ׳‘׳׳”׳׳ ׳”׳”׳“׳¨׳›׳”, ׳©׳ ׳” ׳׳× ׳”׳¡׳™׳׳•׳׳¦׳™׳” ׳׳׳¢׳׳” ׳-<strong>׳¨׳׳” 2: ׳—׳™׳™׳</strong> ׳׳• <strong>׳¨׳׳” 3: ׳¡׳•׳₪׳¨ ׳™׳•׳–׳¨</strong>.
+          כדי להדגים עריכת סטטוסים או מחיקה מהלוג במהלך ההדרכה, שנה את הסימולציה למעלה ל-<strong>רמה 2: חייל</strong> או <strong>רמה 3: סופר יוזר</strong>.
         </p>
       </div>
 
       <div id="activeDashboardContent" class="space-y-6">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-xs text-slate-500 font-medium">׳¡׳”׳´׳› ׳₪׳¨׳™׳˜׳™׳ ׳¨׳©׳•׳׳™׳</div>
+            <div class="text-xs text-slate-500 font-medium">סה״כ פריטים רשומים</div>
             <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
-            <div class="text-xs text-amber-700 font-semibold">׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘</div>
+            <div class="text-xs text-amber-700 font-semibold">תקול בעבודה בדרג ב</div>
             <div id="statLevelB" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
-            <div class="text-xs text-rose-700 font-semibold">׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“ (׳—׳•׳‘ ׳׳•׳ ׳׳§׳•׳—)</div>
+            <div class="text-xs text-rose-700 font-semibold">מפונה לדרג ד (חוב מול לקוח)</div>
             <div id="statLevelD" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
-            <div class="text-xs text-emerald-700 font-semibold">׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×</div>
+            <div class="text-xs text-emerald-700 font-semibold">שמיש חזר לטייסת</div>
             <div id="statServiceable" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
           </div>
         </div>
 
         <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-sm font-extrabold text-rose-900">נ“ ׳—׳•׳‘׳•׳× ׳₪׳×׳•׳—׳™׳ ׳׳•׳ ׳”׳׳§׳•׳—׳•׳× (׳“׳¨׳’ ׳׳³ / ׳“׳¨׳’ ׳‘׳³) ׳¢׳‘׳•׳¨ ׳¦׳™׳•׳“ ׳©׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“׳³</h3>
-            <span class="text-xs text-rose-700">׳”׳—׳•׳‘ ׳ ׳¨׳©׳ ׳׳•׳ ׳”׳׳§׳•׳— ׳”׳׳•׳¡׳¨ ׳‘׳”׳×׳׳ ׳׳“׳¨׳’ ׳©׳׳•</span>
+            <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים מול הלקוחות (דרג א׳ / דרג ב׳) עבור ציוד שפונה לדרג ד׳</h3>
+            <span class="text-xs text-rose-700">החוב נרשם מול הלקוח המוסר בהתאם לדרג שלו</span>
           </div>
           <div id="debtsSummaryList" class="flex flex-wrap gap-2 text-xs"></div>
         </div>
@@ -222,23 +222,23 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-3">
           <select id="tierFilter" onchange="onDashboardTierFilterChange()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
-            <option value="ALL">׳›׳ ׳”׳“׳¨׳’׳™׳</option>
-            <option value="׳“׳¨׳’ ׳'">׳“׳¨׳’ ׳'</option>
-            <option value="׳“׳¨׳’ ׳‘'">׳“׳¨׳’ ׳‘'</option>
+            <option value="ALL">כל הדרגים</option>
+            <option value="דרג א'">דרג א'</option>
+            <option value="דרג ב'">דרג ב'</option>
           </select>
           <select id="unitFilter" onchange="renderDashboard()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
-            <option value="ALL">׳›׳ ׳”׳׳§׳•׳—׳•׳×</option>
+            <option value="ALL">כל הלקוחות</option>
           </select>
           <select id="statusFilter" onchange="renderDashboard()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
-            <option value="ALL">׳›׳ ׳”׳¡׳˜׳˜׳•׳¡׳™׳</option>
-            <option value="׳”׳×׳§׳‘׳">׳”׳×׳§׳‘׳</option>
-            <option value="׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘">׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘</option>
-            <option value="׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“">׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“</option>
-            <option value="׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×">׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×</option>
+            <option value="ALL">כל הסטטוסים</option>
+            <option value="התקבל">התקבל</option>
+            <option value="תקול בעבודה בדרג ב">תקול בעבודה בדרג ב</option>
+            <option value="תקול מפונה לדרג ד">תקול מפונה לדרג ד</option>
+            <option value="שמיש חזר לטייסת">שמיש חזר לטייסת</option>
           </select>
-          <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="׳—׳™׳₪׳•׳© ׳¡׳™׳“׳•׳¨׳™, ׳₪׳¨׳™׳˜, ׳׳•׳¡׳¨ ׳׳• ׳׳¡׳׳›׳×׳..."
+          <input type="text" id="searchInput" oninput="renderDashboard()" placeholder="חיפוש סידורי, פריט, מוסר או אסמכתא..."
             class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:border-blue-600" />
         </div>
 
@@ -254,53 +254,53 @@
     const STORAGE_KEY = "dept_intake_training_records_v1";
 
     const CLIENT_GROUPS = {
-      "׳“׳¨׳’ ׳'": [
-        "׳˜׳™׳™׳¡׳× 119",
-        "׳˜׳™׳™׳¡׳× 201",
-        "׳˜׳™׳™׳¡׳× 253",
-        "׳˜׳™׳™׳¡׳× 113"
+      "דרג א'": [
+        "טייסת 119",
+        "טייסת 201",
+        "טייסת 253",
+        "טייסת 113"
       ],
-      "׳“׳¨׳’ ׳‘'": [
-        "׳׳•׳¡׳ ׳¡׳•׳₪׳”",
-        "׳׳•׳¡׳ ׳׳¡׳§"׳¨",
-        "׳₪׳™׳™׳׳•׳ ׳™׳",
-        "׳ ׳˜"׳׳™׳",
-        "׳¦׳™׳•׳“ ׳ ׳×׳™׳§"
+      "דרג ב'": [
+        "מוסך סופה",
+        "מוסך מסק"ר",
+        "פיילונים",
+        "נט"לים",
+        "ציוד נתיק"
       ]
     };
 
     const STATUS_OPTIONS = [
-      "׳”׳×׳§׳‘׳",
-      "׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘",
-      "׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“",
-      "׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×"
+      "התקבל",
+      "תקול בעבודה בדרג ב",
+      "תקול מפונה לדרג ד",
+      "שמיש חזר לטייסת"
     ];
 
     const SAMPLE_RECORDS = [
       {
         id: "demo-101",
         refCode: "INT-410901",
-        clientTier: "׳“׳¨׳’ ׳'",
-        clientName: "׳˜׳™׳™׳¡׳× 119",
-        contactPerson: "׳¡׳׳´׳¨ ׳“׳ ׳™׳׳ ׳›׳”׳",
+        clientTier: "דרג א'",
+        clientName: "טייסת 119",
+        contactPerson: "סמ״ר דניאל כהן",
         clientPhone: "050-1112233",
         submittedAtText: "16/12/2026, 08:15",
         items: [
           {
-            itemName: "׳™׳—׳™׳“׳× ׳‘׳§׳¨׳” ׳׳¨׳›׳–׳™׳×",
+            itemName: "יחידת בקרה מרכזית",
             serialNumber: "SN-119-8841",
             quantity: 1,
-            issue: "׳”׳₪׳¡׳§׳× ׳₪׳¢׳•׳׳” ׳׳¡׳™׳¨׳•׳’׳™׳ ׳‘׳‘׳“׳™׳§׳× ׳”׳₪׳¢׳׳”",
-            status: "׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“",
+            issue: "הפסקת פעולה לסירוגין בבדיקת הפעלה",
+            status: "תקול מפונה לדרג ד",
             debtOwedToClient: true,
             evacuatedAt: "16/12/2026, 09:05",
-            evacRef: "׳“4-2026-088",
-            techNote: "׳ ׳‘׳“׳§ ׳‘׳׳¢׳‘׳“׳” ג€” ׳”׳•׳¢׳‘׳¨ ׳׳₪׳™׳ ׳•׳™ ׳“׳¨׳’ ׳“׳³",
+            evacRef: "ד4-2026-088",
+            techNote: "נבדק במעבדה — הועבר לפינוי דרג ד׳",
             lastUpdatedAt: "16/12/2026, 09:05",
             history: [
-              { changedAt: "16/12/2026, 08:15", byRole: "intake", byEmail: "", fromStatus: "", toStatus: "׳”׳×׳§׳‘׳", note: "׳§׳׳™׳˜׳” ׳¨׳׳©׳•׳ ׳™׳× ׳׳׳—׳׳§׳”" },
-              { changedAt: "16/12/2026, 08:40", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "׳”׳×׳§׳‘׳", toStatus: "׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘", note: "׳”׳×׳—׳׳× ׳‘׳“׳™׳§׳× ׳×׳§׳׳”" },
-              { changedAt: "16/12/2026, 09:05", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘", toStatus: "׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“", note: "׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“׳³ ג€” ׳ ׳₪׳×׳— ׳—׳•׳‘ ׳׳•׳ ׳˜׳™׳™׳¡׳× 119 (׳“׳¨׳’ ׳')" }
+              { changedAt: "16/12/2026, 08:15", byRole: "intake", byEmail: "", fromStatus: "", toStatus: "התקבל", note: "קליטה ראשונית למחלקה" },
+              { changedAt: "16/12/2026, 08:40", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "התקבל", toStatus: "תקול בעבודה בדרג ב", note: "התחלת בדיקת תקלה" },
+              { changedAt: "16/12/2026, 09:05", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "תקול בעבודה בדרג ב", toStatus: "תקול מפונה לדרג ד", note: "פונה לדרג ד׳ — נפתח חוב מול טייסת 119 (דרג א')" }
             ]
           }
         ]
@@ -308,42 +308,42 @@
       {
         id: "demo-102",
         refCode: "INT-410902",
-        clientTier: "׳“׳¨׳’ ׳‘'",
-        clientName: "׳׳•׳¡׳ ׳¡׳•׳₪׳”",
-        contactPerson: "׳¨׳¡׳´׳ ׳™׳•׳¡׳™ ׳׳•׳™",
+        clientTier: "דרג ב'",
+        clientName: "מוסך סופה",
+        contactPerson: "רס״ל יוסי לוי",
         clientPhone: "052-4445566",
         submittedAtText: "16/12/2026, 08:50",
         items: [
           {
-            itemName: "׳¨׳×׳׳× ׳‘׳“׳™׳§׳” ׳•׳—׳™׳‘׳•׳¨",
+            itemName: "רתמת בדיקה וחיבור",
             serialNumber: "SN-SUP-3310",
             quantity: 2,
-            issue: "׳ ׳×׳§ ׳‘׳׳—׳‘׳¨ ׳¦׳“ ׳׳§׳•׳—",
-            status: "׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘",
+            issue: "נתק במחבר צד לקוח",
+            status: "תקול בעבודה בדרג ב",
             debtOwedToClient: false,
             evacuatedAt: "",
             evacRef: "",
-            techNote: "׳‘׳”׳—׳׳₪׳× ׳׳—׳‘׳¨",
+            techNote: "בהחלפת מחבר",
             lastUpdatedAt: "16/12/2026, 09:20",
             history: [
-              { changedAt: "16/12/2026, 08:50", byRole: "intake", byEmail: "", fromStatus: "", toStatus: "׳”׳×׳§׳‘׳", note: "׳§׳׳™׳˜׳” ׳¨׳׳©׳•׳ ׳™׳× ׳׳׳—׳׳§׳”" },
-              { changedAt: "16/12/2026, 09:20", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "׳”׳×׳§׳‘׳", toStatus: "׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘", note: "׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘׳³" }
+              { changedAt: "16/12/2026, 08:50", byRole: "intake", byEmail: "", fromStatus: "", toStatus: "התקבל", note: "קליטה ראשונית למחלקה" },
+              { changedAt: "16/12/2026, 09:20", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "התקבל", toStatus: "תקול בעבודה בדרג ב", note: "עבודה בדרג ב׳" }
             ]
           },
           {
-            itemName: "׳׳“ ׳׳×׳— ׳ ׳™׳™׳“",
+            itemName: "מד מתח נייד",
             serialNumber: "SN-SUP-9902",
             quantity: 1,
-            issue: "׳‘׳“׳™׳§׳× ׳›׳™׳•׳ ׳•׳©׳׳™׳©׳•׳×",
-            status: "׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×",
+            issue: "בדיקת כיול ושמישות",
+            status: "שמיש חזר לטייסת",
             debtOwedToClient: false,
             evacuatedAt: "",
             evacRef: "",
-            techNote: "׳ ׳‘׳“׳§ ׳•׳ ׳׳¦׳ ׳×׳§׳™׳ ׳׳©׳™׳¨׳•׳×",
+            techNote: "נבדק ונמצא תקין לשירות",
             lastUpdatedAt: "16/12/2026, 09:45",
             history: [
-              { changedAt: "16/12/2026, 08:50", byRole: "intake", byEmail: "", fromStatus: "", toStatus: "׳”׳×׳§׳‘׳", note: "׳§׳׳™׳˜׳” ׳¨׳׳©׳•׳ ׳™׳× ׳׳׳—׳׳§׳”" },
-              { changedAt: "16/12/2026, 09:45", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "׳”׳×׳§׳‘׳", toStatus: "׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×", note: "׳׳•׳©׳¨ ׳©׳׳™׳©" }
+              { changedAt: "16/12/2026, 08:50", byRole: "intake", byEmail: "", fromStatus: "", toStatus: "התקבל", note: "קליטה ראשונית למחלקה" },
+              { changedAt: "16/12/2026, 09:45", byRole: "soldier", byEmail: "soldier.demo@unit.local", fromStatus: "התקבל", toStatus: "שמיש חזר לטייסת", note: "אושר שמיש" }
             ]
           }
         ]
@@ -413,7 +413,7 @@
       resetFiltersAndSearch();
       renderDashboard();
       renderTracking();
-      showToast('׳ ׳×׳•׳ ׳™ ׳”׳”׳“׳¨׳›׳” ׳•׳”׳˜׳•׳₪׳¡ ׳׳•׳₪׳¡׳• ׳׳׳¦׳‘ ׳”׳“׳•׳’׳׳” ׳”׳׳§׳•׳¨׳™');
+      showToast('נתוני ההדרכה והטופס אופסו למצב הדוגמה המקורי');
     };
 
     window.setDemoRole = (role) => {
@@ -423,17 +423,17 @@
       const active = document.getElementById('activeDashboardContent');
 
       if (role === 'superuser') {
-        badge.textContent = "׳¨׳׳” 3: ׳¡׳•׳₪׳¨ ׳™׳•׳–׳¨ (׳”׳“׳’׳׳”)";
+        badge.textContent = "רמה 3: סופר יוזר (הדגמה)";
         badge.className = "bg-rose-600 text-white px-2.5 py-0.5 rounded-full font-bold";
         locked.classList.add('hidden');
         active.classList.remove('hidden');
       } else if (role === 'soldier') {
-        badge.textContent = "׳¨׳׳” 2: ׳—׳™׳™׳ (׳”׳“׳’׳׳”)";
+        badge.textContent = "רמה 2: חייל (הדגמה)";
         badge.className = "bg-blue-600 text-white px-2.5 py-0.5 rounded-full font-bold";
         locked.classList.add('hidden');
         active.classList.remove('hidden');
       } else {
-        badge.textContent = "׳¨׳׳” 1: ׳¦׳₪׳™׳™׳” / ׳׳¡׳™׳¨׳” (׳”׳“׳’׳׳”)";
+        badge.textContent = "רמה 1: צפייה / מסירה (הדגמה)";
         badge.className = "bg-slate-700 text-slate-200 px-2.5 py-0.5 rounded-full font-semibold";
         locked.classList.remove('hidden');
         active.classList.add('hidden');
@@ -444,9 +444,9 @@
     function populateUnitSelect(selectEl, tierValue, includeAllOption = false) {
       if (!selectEl) return;
       const units = tierValue === "ALL"
-        ? [...CLIENT_GROUPS["׳“׳¨׳’ ׳'"], ...CLIENT_GROUPS["׳“׳¨׳’ ׳‘'"]]
+        ? [...CLIENT_GROUPS["דרג א'"], ...CLIENT_GROUPS["דרג ב'"]]
         : (CLIENT_GROUPS[tierValue] || []);
-      let html = includeAllOption ? `<option value="ALL">׳›׳ ׳”׳׳§׳•׳—׳•׳×</option>` : '';
+      let html = includeAllOption ? `<option value="ALL">כל הלקוחות</option>` : '';
       html += units.map(u => `<option value="${u.replace(/"/g, '&quot;')}">${u}</option>`).join('');
       selectEl.innerHTML = html;
     }
@@ -503,27 +503,27 @@
       div.className = "item-row bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3";
       div.innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md item-number">׳₪׳¨׳™׳˜ #${index}</span>
-          ${index > 1 ? `<button type="button" onclick="removeItemRow(this)" class="text-xs text-rose-600 hover:underline font-semibold">׳”׳¡׳¨ ׳₪׳¨׳™׳˜</button>` : ''}
+          <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md item-number">פריט #${index}</span>
+          ${index > 1 ? `<button type="button" onclick="removeItemRow(this)" class="text-xs text-rose-600 hover:underline font-semibold">הסר פריט</button>` : ''}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">׳©׳ ׳”׳₪׳¨׳™׳˜ / ׳“׳’׳ *</label>
-            <input type="text" name="itemName" required placeholder="׳׳“׳•׳’׳׳”: ׳™׳—׳™׳“׳× ׳‘׳§׳¨׳”" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">שם הפריט / דגם *</label>
+            <input type="text" name="itemName" required placeholder="לדוגמה: יחידת בקרה" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">׳׳¡׳₪׳¨ ׳¡׳™׳“׳•׳¨׳™ *</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">מספר סידורי *</label>
             <input type="text" name="serialNumber" required placeholder="S/N" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">׳›׳׳•׳× *</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">כמות *</label>
             <input type="number" name="quantity" min="1" value="1" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
           </div>
           <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">׳₪׳™׳¨׳•׳˜ ׳”׳×׳§׳׳” *</label>
-            <input type="text" name="issue" required placeholder="׳×׳׳¨ ׳׳× ׳”׳×׳§׳׳”" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">פירוט התקלה *</label>
+            <input type="text" name="issue" required placeholder="תאר את התקלה" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600" />
           </div>
         </div>
       `;
@@ -539,7 +539,7 @@
     function refreshItemNumbers() {
       const rows = document.querySelectorAll('.item-row');
       document.getElementById('itemsCountBadge').textContent = rows.length;
-      rows.forEach((row, idx) => row.querySelector('.item-number').textContent = `׳₪׳¨׳™׳˜ #${idx + 1}`);
+      rows.forEach((row, idx) => row.querySelector('.item-number').textContent = `פריט #${idx + 1}`);
     }
 
     const canvas = document.getElementById('signaturePad');
@@ -577,7 +577,7 @@
 
     document.getElementById('intakeForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!hasSigned) { showToast('׳ ׳ ׳׳—׳×׳•׳ ׳‘׳×׳•׳ ׳”׳׳¡׳’׳¨׳×'); return; }
+      if (!hasSigned) { showToast('נא לחתום בתוך המסגרת'); return; }
       const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
       const clientTier = document.getElementById('clientTier').value;
       const clientName = document.getElementById('clientName').value;
@@ -586,13 +586,13 @@
         serialNumber: row.querySelector('[name="serialNumber"]').value.trim(),
         quantity: Number(row.querySelector('[name="quantity"]').value) || 1,
         issue: row.querySelector('[name="issue"]').value.trim(),
-        status: '׳”׳×׳§׳‘׳',
+        status: 'התקבל',
         debtOwedToClient: false,
         evacuatedAt: '',
         evacRef: '',
         techNote: '',
         lastUpdatedAt: nowStr,
-        history: [{ changedAt: nowStr, byRole: 'intake', byEmail: '', fromStatus: '', toStatus: '׳”׳×׳§׳‘׳', note: '׳§׳׳™׳˜׳” ׳¨׳׳©׳•׳ ׳™׳× ׳׳׳—׳׳§׳”' }]
+        history: [{ changedAt: nowStr, byRole: 'intake', byEmail: '', fromStatus: '', toStatus: 'התקבל', note: 'קליטה ראשונית למחלקה' }]
       }));
       const record = {
         id: "demo-" + Date.now(),
@@ -610,17 +610,17 @@
       document.getElementById('formCard').classList.add('hidden');
       document.getElementById('receiptCard').classList.remove('hidden');
       document.getElementById('receiptRef').textContent = record.refCode;
-      document.getElementById('receiptSummary').innerHTML = `<div class="bg-slate-50 p-3.5 rounded-xl"><strong>${record.clientName} (${record.clientTier})</strong> ג€” ${record.items.map(i => `${i.itemName} (${i.serialNumber})`).join(', ')}</div>`;
+      document.getElementById('receiptSummary').innerHTML = `<div class="bg-slate-50 p-3.5 rounded-xl"><strong>${record.clientName} (${record.clientTier})</strong> — ${record.items.map(i => `${i.itemName} (${i.serialNumber})`).join(', ')}</div>`;
       renderDashboard();
       renderTracking();
-      showToast('׳”׳¨׳©׳•׳׳” ׳ ׳•׳¡׳₪׳” ׳׳”׳“׳’׳׳”');
+      showToast('הרשומה נוספה להדגמה');
     });
 
     window.resetForNewSubmission = () => {
       const formEl = document.getElementById('intakeForm');
       if (formEl) formEl.reset();
       const tierEl = document.getElementById('clientTier');
-      if (tierEl) tierEl.value = "׳“׳¨׳’ ׳'";
+      if (tierEl) tierEl.value = "דרג א'";
       onTierChange();
       const itemsContainer = document.getElementById('itemsContainer');
       if (itemsContainer) itemsContainer.innerHTML = '';
@@ -633,9 +633,9 @@
     };
 
     function getStatusBadgeClass(status) {
-      if (status === '׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      if (status === '׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘') return 'bg-amber-50 text-amber-800 border-amber-200';
-      if (status === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“') return 'bg-rose-50 text-rose-700 border-rose-200';
+      if (status === 'שמיש חזר לטייסת') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (status === 'תקול בעבודה בדרג ב') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (status === 'תקול מפונה לדרג ד') return 'bg-rose-50 text-rose-700 border-rose-200';
       return 'bg-blue-50 text-blue-700 border-blue-200';
     }
 
@@ -662,14 +662,14 @@
               <span class="font-mono text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${rec.refCode}</span>
               <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">${rec.clientTier}</span>
               <span class="font-bold text-slate-900">${it.itemName}</span>
-              <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">׳¡׳™׳“׳•׳¨׳™: ${it.serialNumber}</span>
+              <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">סידורי: ${it.serialNumber}</span>
             </div>
-            <div class="text-xs text-slate-600"><strong>׳׳§׳•׳— ׳׳•׳¡׳¨:</strong> ${rec.clientName} | <strong>׳›׳׳•׳×:</strong> ${it.quantity}</div>
-            ${it.status === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“' ? `<div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1 inline-block">׳—׳•׳‘ ׳₪׳×׳•׳— ׳׳•׳ <strong>${rec.clientName} (${rec.clientTier})</strong> ג€” ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“׳³${it.evacRef ? ` | ׳׳¡׳׳›׳×׳: <strong>${it.evacRef}</strong>` : ''}</div>` : ''}
+            <div class="text-xs text-slate-600"><strong>לקוח מוסר:</strong> ${rec.clientName} | <strong>כמות:</strong> ${it.quantity}</div>
+            ${it.status === 'תקול מפונה לדרג ד' ? `<div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1 inline-block">חוב פתוח מול <strong>${rec.clientName} (${rec.clientTier})</strong> — מפונה לדרג ד׳${it.evacRef ? ` | אסמכתא: <strong>${it.evacRef}</strong>` : ''}</div>` : ''}
           </div>
           <span class="text-xs font-bold rounded-xl px-3 py-1.5 border inline-block ${getStatusBadgeClass(it.status)}">${it.status}</span>
         </div>
-      `).join('') : `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">׳׳™׳ ׳₪׳¨׳™׳˜׳™׳ ׳×׳•׳׳׳™׳.</div>`;
+      `).join('') : `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">אין פריטים תואמים.</div>`;
     };
 
     window.renderDashboard = () => {
@@ -684,15 +684,15 @@
       const debtsByClient = {};
 
       allRecords.forEach(rec => {
-        const debtKey = `${rec.clientName} ג€” ${rec.clientTier}`;
+        const debtKey = `${rec.clientName} — ${rec.clientTier}`;
         (rec.items || []).forEach(it => {
           const qty = Number(it.quantity) || 1;
           total += qty;
-          if (it.status === '׳×׳§׳•׳ ׳‘׳¢׳‘׳•׳“׳” ׳‘׳“׳¨׳’ ׳‘') levelB += qty;
-          else if (it.status === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“') {
+          if (it.status === 'תקול בעבודה בדרג ב') levelB += qty;
+          else if (it.status === 'תקול מפונה לדרג ד') {
             levelD += qty;
             debtsByClient[debtKey] = (debtsByClient[debtKey] || 0) + qty;
-          } else if (it.status === '׳©׳׳™׳© ׳—׳–׳¨ ׳׳˜׳™׳™׳¡׳×') serviceable += qty;
+          } else if (it.status === 'שמיש חזר לטייסת') serviceable += qty;
         });
       });
 
@@ -704,8 +704,8 @@
       const debtsEl = document.getElementById('debtsSummaryList');
       const debtEntries = Object.entries(debtsByClient);
       debtsEl.innerHTML = debtEntries.length
-        ? debtEntries.map(([label, count]) => `<span class="bg-white border border-rose-300 text-rose-900 font-bold px-3 py-1.5 rounded-xl">׳—׳•׳‘ ׳׳•׳ ${label}: ${count} ׳₪׳¨׳™׳˜׳™׳ (׳׳₪׳•׳ ׳™׳ ׳׳“׳¨׳’ ׳“׳³)</span>`).join('')
-        : `<span class="text-rose-800/70">׳׳™׳ ׳—׳•׳‘׳•׳× ׳₪׳×׳•׳—׳™׳ ׳׳•׳ ׳׳§׳•׳—׳•׳× ׳›׳¨׳’׳¢.</span>`;
+        ? debtEntries.map(([label, count]) => `<span class="bg-white border border-rose-300 text-rose-900 font-bold px-3 py-1.5 rounded-xl">חוב מול ${label}: ${count} פריטים (מפונים לדרג ד׳)</span>`).join('')
+        : `<span class="text-rose-800/70">אין חובות פתוחים מול לקוחות כרגע.</span>`;
 
       const filtered = allRecords.filter(rec => {
         if (tierFilter !== 'ALL' && rec.clientTier !== tierFilter) return false;
@@ -720,18 +720,18 @@
           <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-mono text-xs font-bold bg-slate-800 text-white px-2.5 py-1 rounded-lg">${rec.refCode}</span>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${rec.clientTier === "׳“׳¨׳’ ׳'" ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800'}">${rec.clientTier}</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${rec.clientTier === "דרג א'" ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800'}">${rec.clientTier}</span>
               <span class="font-bold text-slate-900 text-base">${rec.clientName}</span>
-              <span class="text-xs text-slate-500">׳׳•׳¡׳¨: ${rec.contactPerson}</span>
+              <span class="text-xs text-slate-500">מוסר: ${rec.contactPerson}</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-slate-400">${rec.submittedAtText}</span>
-              ${canDelete ? `<button onclick="deleteDemoRecord('${rec.id}', '${rec.refCode}')" class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold">נ—‘ן¸ ׳׳—׳§ ׳׳”׳׳•׳’</button>` : ''}
+              ${canDelete ? `<button onclick="deleteDemoRecord('${rec.id}', '${rec.refCode}')" class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold">🗑️ מחק מהלוג</button>` : ''}
             </div>
           </div>
           <div class="divide-y divide-slate-100">
             ${(rec.items || []).map((item, idx) => {
-              const isLevelD = item.status === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“';
+              const isLevelD = item.status === 'תקול מפונה לדרג ד';
               const histId = `demo_hist_${rec.id}_${idx}`;
               const historyList = Array.isArray(item.history) ? item.history : [];
               return `
@@ -740,28 +740,28 @@
                     <div class="space-y-1.5 flex-1">
                       <div class="flex flex-wrap items-center gap-2">
                         <span class="font-bold text-slate-800">${item.itemName}</span>
-                        <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">׳¡׳™׳“׳•׳¨׳™: ${item.serialNumber}</span>
-                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">׳›׳׳•׳×: ${item.quantity}</span>
-                        ${isLevelD ? `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-0.5 rounded-full">ג ן¸ ׳—׳•׳‘ ׳₪׳×׳•׳— ׳׳•׳ ${rec.clientName} (${rec.clientTier})</span>` : ''}
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">סידורי: ${item.serialNumber}</span>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">כמות: ${item.quantity}</span>
+                        ${isLevelD ? `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-0.5 rounded-full">⚠️ חוב פתוח מול ${rec.clientName} (${rec.clientTier})</span>` : ''}
                       </div>
-                      <div class="text-xs text-slate-600">׳×׳§׳׳”: <strong>${item.issue}</strong></div>
+                      <div class="text-xs text-slate-600">תקלה: <strong>${item.issue}</strong></div>
                       ${isLevelD ? `
                         <div class="flex flex-wrap items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl p-2 max-w-xl">
-                          <span class="text-xs font-bold text-rose-900">׳׳¡׳׳›׳×׳× ׳₪׳™׳ ׳•׳™ ׳׳“׳¨׳’ ׳“׳³:</span>
+                          <span class="text-xs font-bold text-rose-900">אסמכתת פינוי לדרג ד׳:</span>
                           <input type="text" value="${(item.evacRef || '').replace(/"/g, '&quot;')}"
                             onchange="updateDemoItem('${rec.id}', ${idx}, 'evacRef', this.value)"
-                            placeholder="׳”׳–׳ ׳׳¡׳³ ׳׳¡׳׳›׳×׳× ׳₪׳™׳ ׳•׳™..."
+                            placeholder="הזן מס׳ אסמכתת פינוי..."
                             class="flex-1 min-w-[160px] text-xs bg-white border border-rose-300 rounded-lg px-2.5 py-1 outline-none" />
                         </div>
                       ` : ''}
                       <div class="flex flex-wrap items-center gap-2">
                         <input type="text" value="${(item.techNote || '').replace(/"/g, '&quot;')}"
                           onchange="updateDemoItem('${rec.id}', ${idx}, 'techNote', this.value)"
-                          placeholder="׳”׳¢׳¨׳× ׳˜׳›׳ ׳׳™..."
+                          placeholder="הערת טכנאי..."
                           class="w-full max-w-sm text-xs bg-amber-50/60 border border-amber-200 rounded-lg px-2.5 py-1.5 outline-none" />
                         <button type="button" onclick="toggleItemHistory('${histId}')"
                           class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg">
-                          נ•’ ׳”׳™׳¡׳˜׳•׳¨׳™׳™׳× ׳©׳™׳ ׳•׳™׳™׳ (${historyList.length})
+                          🕒 היסטוריית שינויים (${historyList.length})
                         </button>
                       </div>
                     </div>
@@ -773,14 +773,14 @@
                     </div>
                   </div>
                   <div id="${histId}" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1 text-xs">
-                    ${historyList.map(h => `<div><strong>${h.fromStatus ? `${h.fromStatus} ג† ${h.toStatus}` : h.toStatus}</strong>${h.note ? ` ג€” ${h.note}` : ''} <span class="text-slate-400">(${h.changedAt})</span></div>`).join('')}
+                    ${historyList.map(h => `<div><strong>${h.fromStatus ? `${h.fromStatus} ← ${h.toStatus}` : h.toStatus}</strong>${h.note ? ` — ${h.note}` : ''} <span class="text-slate-400">(${h.changedAt})</span></div>`).join('')}
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
         </div>
-      `).join('') : `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">׳׳™׳ ׳¨׳©׳•׳׳•׳× ׳׳”׳¦׳’׳”.</div>`;
+      `).join('') : `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">אין רשומות להצגה.</div>`;
     };
 
     window.updateDemoItem = (docId, itemIndex, field, value) => {
@@ -795,20 +795,20 @@
         byEmail: 'demo@unit.local',
         fromStatus: prev.status,
         toStatus: field === 'status' ? value : prev.status,
-        note: field === 'status' && value === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“'
-          ? `׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“׳³ ג€” ׳ ׳₪׳×׳— ׳—׳•׳‘ ׳׳•׳ ${rec.clientName} (${rec.clientTier})`
-          : (field === 'techNote' ? `׳”׳¢׳¨׳× ׳˜׳›׳ ׳׳™: ${value}` : (field === 'evacRef' ? `׳׳¡׳׳›׳×׳× ׳₪׳™׳ ׳•׳™: ${value}` : '׳¢׳“׳›׳•׳ ׳¡׳˜׳˜׳•׳¡'))
+        note: field === 'status' && value === 'תקול מפונה לדרג ד'
+          ? `פונה לדרג ד׳ — נפתח חוב מול ${rec.clientName} (${rec.clientTier})`
+          : (field === 'techNote' ? `הערת טכנאי: ${value}` : (field === 'evacRef' ? `אסמכתת פינוי: ${value}` : 'עדכון סטטוס'))
       };
       if (field === 'status') {
-        next.debtOwedToClient = value === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“';
-        if (value === '׳×׳§׳•׳ ׳׳₪׳•׳ ׳” ׳׳“׳¨׳’ ׳“' && !next.evacuatedAt) next.evacuatedAt = nowStr;
+        next.debtOwedToClient = value === 'תקול מפונה לדרג ד';
+        if (value === 'תקול מפונה לדרג ד' && !next.evacuatedAt) next.evacuatedAt = nowStr;
       }
       next.history = [...(prev.history || []), entry];
       rec.items[itemIndex] = next;
       saveRecords();
       renderDashboard();
       renderTracking();
-      showToast('׳”׳©׳™׳ ׳•׳™ ׳ ׳©׳׳¨ ׳‘׳¡׳‘׳™׳‘׳× ׳”׳”׳“׳¨׳›׳”');
+      showToast('השינוי נשמר בסביבת ההדרכה');
     };
 
     window.deleteDemoRecord = (docId, refCode) => {
@@ -817,7 +817,7 @@
       saveRecords();
       renderDashboard();
       renderTracking();
-      showToast(`׳¨׳©׳•׳׳” ${refCode} ׳ ׳׳—׳§׳” ׳׳”׳”׳“׳’׳׳”`);
+      showToast(`רשומה ${refCode} נמחקה מההדגמה`);
     };
 
     loadRecords();
