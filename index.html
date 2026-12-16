@@ -33,7 +33,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
             <span id="cloudStatusDot" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="cloudStatusText">מתחבר לענן...</span>
-            <span id="roleBadge" class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full font-semibold">רמה 1: טייסת / צפייה</span>
+            <span id="roleBadge" class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full font-semibold">רמה 1: צפייה / מסירה</span>
           </div>
         </div>
       </div>
@@ -68,21 +68,21 @@
       <div id="formCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-8">
         <div class="border-b border-slate-100 pb-4 mb-6">
           <h2 class="text-2xl font-extrabold text-slate-900">טופס מסירת ציוד למחלקה</h2>
-          <p class="text-sm text-slate-500 mt-1">בחר את דרג המוסר (דרג א׳ או דרג ב׳) ומלא את רשימת הפריטים הנכנסים לבדיקה וטיפול.</p>
+          <p class="text-sm text-slate-500 mt-1">בחר את דרג המוסר ולאחר מכן את הלקוח המוסר מתוך הרשימה המתאימה.</p>
         </div>
 
         <form id="intakeForm" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">סיווג גורם מוסר (דרג) *</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">דרג *</label>
               <select id="clientTier" required onchange="onTierChange()"
                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none">
-                <option value="דרג א'">דרג א' (טייסות: 119, 201, 253, 113)</option>
-                <option value="דרג ב'">דרג ב' (מוסך סופה, מסק"ר, פיילונים, נט"לים, ציוד נתיק)</option>
+                <option value="דרג א'">דרג א'</option>
+                <option value="דרג ב'">דרג ב'</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">טייסת / גורם מוסר: *</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">לקוח מוסר *</label>
               <select id="clientName" required
                 class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none">
               </select>
@@ -165,18 +165,18 @@
     <section id="trackingView" class="hidden max-w-4xl mx-auto space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
         <h2 class="text-xl font-extrabold text-slate-900">מעקב שמישות וסטטוס ציוד</h2>
-        <p class="text-xs text-slate-500 mt-1">סנן לפי דרג או גורם מוסר, או חפש לפי מספר סידורי ואסמכתא כדי לראות את מצב השמישות העדכני.</p>
+        <p class="text-xs text-slate-500 mt-1">בחר דרג ולקוח, או חפש לפי מספר סידורי ואסמכתא כדי לראות את מצב השמישות העדכני.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
           <select id="trackTierFilter" onchange="onTrackTierFilterChange()"
             class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-600">
-            <option value="ALL">כל הדרגים (דרג א' + דרג ב')</option>
-            <option value="דרג א'">דרג א' בלבד</option>
-            <option value="דרג ב'">דרג ב' בלבד</option>
+            <option value="ALL">כל הדרגים</option>
+            <option value="דרג א'">דרג א'</option>
+            <option value="דרג ב'">דרג ב'</option>
           </select>
           <select id="trackUnitFilter" onchange="renderTracking()"
             class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-600">
-            <option value="ALL">כל הטייסות והגורמים</option>
+            <option value="ALL">כל הלקוחות</option>
           </select>
           <input type="text" id="trackSearchInput" oninput="renderTracking()"
             placeholder="חפש לפי מספר סידורי, פריט או אסמכתא..."
@@ -196,7 +196,7 @@
       <div id="lockedDashboardNotice" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-3">
         <h2 class="text-xl font-extrabold text-slate-900">לוח הבקרה מוגן לפי הרשאות</h2>
         <p class="text-sm text-slate-600 max-w-lg mx-auto">
-          הרשאה 1 (צפייה/טייסת) מאפשרת מילוי טופס ומעקב ציוד בלבד. לעריכת סטטוסים (הרשאה 2 - חייל) או ניהול ומחיקה מלאה (הרשאה 3 - סופר יוזר), התחבר לחשבונך.
+          הרשאה 1 (צפייה/מסירה) מאפשרת מילוי טופס ומעקב ציוד בלבד. לעריכת סטטוסים (הרשאה 2 - חייל) או ניהול ומחיקה מלאה (הרשאה 3 - סופר יוזר), התחבר לחשבונך.
         </p>
         <button onclick="openAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
           התחבר למערכת
@@ -211,7 +211,7 @@
               <h2 class="text-xl font-extrabold text-slate-900">לוח בקרה — ניהול שמישות וציוד נכנס</h2>
               <span id="dashboardRoleTag" class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">הרשאה 2: חייל</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">עדכון סטטוס שומר היסטוריית שינויים בענן, פותח מעקב פינוי לדרג ד׳ ומאפשר שליחת WhatsApp למוסר.</p>
+            <p class="text-xs text-slate-500 mt-0.5">עדכון סטטוס שומר היסטוריית שינויים בענן, פותח חוב מול הלקוח (דרג א׳ / ב׳) בעת פינוי לדרג ד׳ ומאפשר שליחת WhatsApp.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="copyClientDirectLink()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
@@ -234,7 +234,7 @@
             <div id="statLevelB" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
-            <div class="text-xs text-rose-700 font-semibold">תקול מפונה לדרג ד (חוב)</div>
+            <div class="text-xs text-rose-700 font-semibold">מפונה לדרג ד (חוב מול לקוח)</div>
             <div id="statLevelD" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
@@ -243,14 +243,14 @@
           </div>
         </div>
 
-        <!-- Debts Summary Card for Level D Evacuations -->
+        <!-- Debts Summary Card for Level D Evacuations (Debt is owed to the submitting client: Tier A or Tier B) -->
         <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים לדרג ד׳ לפי גורם מוסר (דרג א׳ / דרג ב׳)</h3>
-            <span class="text-xs text-rose-700">נפתח אוטומטית עבור פריטים בסטטוס "תקול מפונה לדרג ד"</span>
+            <h3 class="text-sm font-extrabold text-rose-900">📌 חובות פתוחים מול הלקוחות (דרג א׳ / דרג ב׳) עבור ציוד שפונה לדרג ד׳</h3>
+            <span class="text-xs text-rose-700">החוב נרשם מול הלקוח המוסר בהתאם לדרג שלו</span>
           </div>
           <div id="debtsSummaryList" class="flex flex-wrap gap-2 text-xs">
-            <span class="text-rose-800/70">אין חובות פתוחים לדרג ד׳ כרגע.</span>
+            <span class="text-rose-800/70">אין חובות פתוחים מול לקוחות כרגע.</span>
           </div>
         </div>
 
@@ -258,13 +258,13 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-3">
           <select id="tierFilter" onchange="onDashboardTierFilterChange()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
-            <option value="ALL">כל הדרגים (דרג א' + ב')</option>
-            <option value="דרג א'">דרג א' (טייסות)</option>
-            <option value="דרג ב'">דרג ב' (מוסכים וציוד)</option>
+            <option value="ALL">כל הדרגים</option>
+            <option value="דרג א'">דרג א'</option>
+            <option value="דרג ב'">דרג ב'</option>
           </select>
           <select id="unitFilter" onchange="renderDashboard()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
-            <option value="ALL">כל הלקוחות / טייסות</option>
+            <option value="ALL">כל הלקוחות</option>
           </select>
           <select id="statusFilter" onchange="renderDashboard()"
             class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-blue-600">
@@ -371,8 +371,8 @@
 
     // Role mapping by authenticated email (lowercase)
     const ROLE_BY_EMAIL = {
-      "ornahari99@gmail.com": "superuser",
-      "oris30459@gmail.com,golkree.so2@gmail.com": "soldier"
+      "or.nahari.super@example.com": "superuser",
+      "soldier1@example.com": "soldier"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -414,7 +414,7 @@
         ? [...CLIENT_GROUPS["דרג א'"], ...CLIENT_GROUPS["דרג ב'"]]
         : (CLIENT_GROUPS[tierValue] || []);
 
-      let html = includeAllOption ? `<option value="ALL">כל הגורמים המוסרים</option>` : '';
+      let html = includeAllOption ? `<option value="ALL">כל הלקוחות</option>` : '';
       html += units.map(u => `<option value="${u.replace(/"/g, '&quot;')}">${u}</option>`).join('');
       selectEl.innerHTML = html;
     }
@@ -436,7 +436,7 @@
       renderDashboard();
     };
 
-    // Initialize unit dropdowns
+    // Initialize cascading dropdowns
     onTierChange();
     populateUnitSelect(document.getElementById('trackUnitFilter'), 'ALL', true);
     populateUnitSelect(document.getElementById('unitFilter'), 'ALL', true);
@@ -710,7 +710,7 @@
           quantity: Number(row.querySelector('[name="quantity"]').value) || 1,
           issue: row.querySelector('[name="issue"]').value.trim(),
           status: 'התקבל',
-          debtOpenedLevelD: false,
+          debtOwedToClient: false,
           evacuatedAt: '',
           evacRef: '',
           techNote: '',
@@ -775,7 +775,7 @@
       document.getElementById('receiptSummary').innerHTML = `
         <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3.5 rounded-xl">
           <div><span class="text-slate-500">דרג:</span> <strong>${record.clientTier}</strong></div>
-          <div><span class="text-slate-500">טייסת / גורם מוסר:</span> <strong>${record.clientName}</strong></div>
+          <div><span class="text-slate-500">לקוח מוסר:</span> <strong>${record.clientName}</strong></div>
           <div><span class="text-slate-500">מוסר:</span> <strong>${record.contactPerson}</strong></div>
           <div><span class="text-slate-500">טלפון:</span> <strong>${record.clientPhone}</strong></div>
           <div class="col-span-2"><span class="text-slate-500">תאריך:</span> <strong>${record.submittedAtText}</strong></div>
@@ -800,7 +800,7 @@
       if (!lastReceiptData) return;
       const r = lastReceiptData;
       const itemsLines = r.items.map((it, i) => `${i + 1}. ${it.itemName} | סידורי: ${it.serialNumber} | כמות: ${it.quantity} - ${it.issue}`).join('\n');
-      const text = `✅ *אישור מסירת ציוד למחלקה*\nאסמכתא: *${r.refCode}*\nתאריך: ${r.submittedAtText}\nסיווג: *${r.clientTier}* | גורם מוסר: *${r.clientName}* (${r.contactPerson})\n\n*פריטים שנמסרו:*\n${itemsLines}`;
+      const text = `✅ *אישור מסירת ציוד למחלקה*\nאסמכתא: *${r.refCode}*\nתאריך: ${r.submittedAtText}\nסיווג: *${r.clientTier}* | לקוח מוסר: *${r.clientName}* (${r.contactPerson})\n\n*פריטים שנמסרו:*\n${itemsLines}`;
       navigator.clipboard.writeText(text);
       showToast('נוסח האישור הועתק! אפשר להדביק ב-WhatsApp');
     };
@@ -826,9 +826,10 @@
       const msg = [
         `🔔 *עדכון סטטוס פריט — מערכת מעקב שמישות*`,
         `אסמכתא: *${rec.refCode}*`,
-        `גורם מוסר: *${unitName}* (${tier})`,
+        `לקוח מוסר: *${unitName}* (${tier})`,
         `פריט: *${item.itemName}* (סידורי: *${item.serialNumber}*, כמות: ${item.quantity})`,
         `סטטוס עדכני: *${item.status}*`,
+        item.status === 'תקול מפונה לדרג ד' ? `⚠️ *נפתח חוב מול ${unitName} (${tier})*` : '',
         item.status === 'תקול מפונה לדרג ד' && item.evacRef ? `אסמכתת פינוי לדרג ד׳: *${item.evacRef}*` : '',
         item.techNote ? `הערת מחלקה: ${item.techNote}` : ''
       ].filter(Boolean).join('\n');
@@ -920,13 +921,13 @@
               <span class="text-xs text-slate-500">כמות: ${r.item.quantity}</span>
             </div>
             <div class="text-xs text-slate-600">
-              <strong>גורם מוסר:</strong> ${r.unitName} | <strong>נקלט:</strong> ${r.submittedAtText}
+              <strong>לקוח מוסר:</strong> ${r.unitName} | <strong>נקלט:</strong> ${r.submittedAtText}
               ${r.item.lastUpdatedAt ? ` | <strong>עודכן לאחרונה:</strong> ${r.item.lastUpdatedAt}` : ''}
             </div>
             <div class="text-xs text-slate-600"><strong>תקלה / טיפול:</strong> ${r.item.issue}</div>
-            ${r.item.status === 'תקול מפונה לדרג ד' && (r.item.evacuatedAt || r.item.evacRef) ? `
+            ${r.item.status === 'תקול מפונה לדרג ד' ? `
               <div class="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1 inline-block mt-1">
-                פינוי לדרג ד׳${r.item.evacuatedAt ? ` (${r.item.evacuatedAt})` : ''}${r.item.evacRef ? ` | אסמכתת פינוי: <strong>${r.item.evacRef}</strong>` : ''}
+                חוב פתוח מול <strong>${r.unitName} (${r.tier})</strong> — פונה לדרג ד׳${r.item.evacuatedAt ? ` (${r.item.evacuatedAt})` : ''}${r.item.evacRef ? ` | אסמכתת פינוי: <strong>${r.item.evacRef}</strong>` : ''}
               </div>
             ` : ''}
             ${r.item.techNote ? `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 inline-block mt-1">עדכון מחלקה: ${r.item.techNote}</div>` : ''}
@@ -953,12 +954,12 @@
       const search = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
 
       let total = 0, levelB = 0, levelD = 0, serviceable = 0;
-      const debtsByUnit = {};
+      const debtsByClient = {};
 
       allRecords.forEach(rec => {
         const tier = inferTierFromRecord(rec);
         const unitName = normalizeUnitName(rec.clientName);
-        const debtKey = `${unitName} (${tier})`;
+        const debtKey = `${unitName} — ${tier}`;
 
         (rec.items || []).forEach(it => {
           const qty = Number(it.quantity) || 1;
@@ -968,7 +969,7 @@
             levelB += qty;
           } else if (it.status === 'תקול מפונה לדרג ד') {
             levelD += qty;
-            debtsByUnit[debtKey] = (debtsByUnit[debtKey] || 0) + qty;
+            debtsByClient[debtKey] = (debtsByClient[debtKey] || 0) + qty;
           } else if (it.status === 'שמיש חזר לטייסת') {
             serviceable += qty;
           }
@@ -981,13 +982,13 @@
       document.getElementById('statServiceable').textContent = serviceable;
 
       const debtsEl = document.getElementById('debtsSummaryList');
-      const debtEntries = Object.entries(debtsByUnit);
+      const debtEntries = Object.entries(debtsByClient);
       if (debtEntries.length === 0) {
-        debtsEl.innerHTML = `<span class="text-rose-800/70">אין חובות פתוחים לדרג ד׳ כרגע.</span>`;
+        debtsEl.innerHTML = `<span class="text-rose-800/70">אין חובות פתוחים מול לקוחות כרגע.</span>`;
       } else {
-        debtsEl.innerHTML = debtEntries.map(([unitLabel, count]) => `
+        debtsEl.innerHTML = debtEntries.map(([clientLabel, count]) => `
           <span class="bg-white border border-rose-300 text-rose-900 font-bold px-3 py-1.5 rounded-xl shadow-2xs">
-            ${unitLabel}: ${count} פריטים בחוב לדרג ד׳
+            חוב מול ${clientLabel}: ${count} פריטים (מפונים לדרג ד׳)
           </span>
         `).join('');
       }
@@ -1050,17 +1051,17 @@
                           <span class="font-bold text-slate-800">${item.itemName}</span>
                           <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold">סידורי: ${item.serialNumber}</span>
                           <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">כמות: ${item.quantity}</span>
-                          ${isLevelD ? `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-0.5 rounded-full">⚠️ חוב פתוח מול ${unitName} (דרג ד׳)</span>` : ''}
+                          ${isLevelD ? `<span class="text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-0.5 rounded-full">⚠️ חוב פתוח מול ${unitName} (${tier})</span>` : ''}
                         </div>
                         <div class="text-xs text-slate-600">פירוט התקלה: <strong>${item.issue}</strong></div>
 
                         ${isLevelD ? `
                           <div class="flex flex-wrap items-center gap-2 bg-rose-50 border border-rose-200 rounded-xl p-2 max-w-xl">
-                            <span class="text-xs font-bold text-rose-900">מעקב פינוי דרג ד׳:</span>
+                            <span class="text-xs font-bold text-rose-900">מעקב פינוי לדרג ד׳:</span>
                             <span class="text-xs text-rose-800">${item.evacuatedAt ? `פונה ב-${item.evacuatedAt}` : 'פונה לדרג ד׳'}</span>
                             <input type="text" value="${(item.evacRef || '').replace(/"/g, '&quot;')}"
                               onchange="updateItemField('${rec.id}', ${idx}, 'evacRef', this.value)"
-                              placeholder="הזן מס׳ אסמכתת פינוי / תעודה לדרג ד׳..."
+                              placeholder="הזן מס׳ אסמכתת פינוי לדרג ד׳..."
                               class="flex-1 min-w-[180px] text-xs bg-white border border-rose-300 rounded-lg px-2.5 py-1 outline-none focus:border-rose-500" />
                           </div>
                         ` : ''}
@@ -1124,6 +1125,8 @@
       const rec = allRecords.find(r => r.id === docId);
       if (!rec) return;
 
+      const tier = inferTierFromRecord(rec);
+      const unitName = normalizeUnitName(rec.clientName);
       const nowStr = new Date().toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
       const updatedItems = [...rec.items];
       const prevItem = updatedItems[itemIndex];
@@ -1140,12 +1143,13 @@
 
       if (field === 'status') {
         if (value === 'תקול מפונה לדרג ד') {
-          currentItem.debtOpenedLevelD = true;
+          currentItem.debtOwedToClient = true;
           if (!currentItem.evacuatedAt) {
             currentItem.evacuatedAt = nowStr;
           }
-          historyEntry.note = 'נפתח מעקב פינוי וחוב לדרג ד׳';
+          historyEntry.note = `פונה לדרג ד׳ — נפתח חוב מול ${unitName} (${tier})`;
         } else {
+          currentItem.debtOwedToClient = false;
           historyEntry.note = 'עדכון סטטוס שמישות';
         }
       } else if (field === 'techNote') {
@@ -1161,7 +1165,7 @@
       try {
         await updateDoc(doc(db, COLLECTION_NAME, docId), { items: updatedItems });
         if (field === 'status' && value === 'תקול מפונה לדרג ד') {
-          showToast(`נפתח חוב ומעקב פינוי לדרג ד׳ מול ${normalizeUnitName(rec.clientName)}`);
+          showToast(`נפתח חוב מול ${unitName} (${tier}) עבור פריט שפונה לדרג ד׳`);
         } else {
           showToast('העדכון נשמר ותועד בהיסטוריית השינויים');
         }
